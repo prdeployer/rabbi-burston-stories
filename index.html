@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Rabbi Burston Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0@400;0@600;0@700;0@800;1@400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6efdd;
+        --bg-soft: #fdf9ef;
+        --card: #fffdf6;
+        --ink: #1d2c47;
+        --ink-soft: #46536e;
+        --line: #e3d7bd;
+        --navy: #1d2c47;
+        --navy-2: #27395c;
+        --gold: #dfa921;
+        --gold-deep: #b9820f;
+        --gold-soft: #f7e3ac;
+        --red: #c4553b;
+        --teal: #2e7d74;
+        --plum: #5d4b9e;
+        --plum-deep: #46367e;
+        --shadow: 0 3px 0 rgba(29, 44, 71, .14);
+        --player-bg: #1d2c47;
+        --player-ink: #fdf6e3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1728;
+          --bg-soft: #13203a;
+          --card: #182740;
+          --ink: #f3ecd9;
+          --ink-soft: #b9c2d6;
+          --line: #2c3f63;
+          --navy: #0e1728;
+          --navy-2: #1b2c47;
+          --gold: #eab93c;
+          --gold-deep: #eab93c;
+          --gold-soft: #3a3220;
+          --shadow: 0 3px 0 rgba(0, 0, 0, .35);
+          --player-bg: #0a1220;
+          --player-ink: #fdf6e3;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        padding-bottom: 40px;
+      }
+      body.has-player { padding-bottom: 190px; }
+      h1, h2, h3, .display { font-family: "Baloo 2", "Nunito", sans-serif; }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- Header ---------- */
+      header.top { padding: 34px 0 8px; }
+      .top h1 { font-size: clamp(2rem, 5.4vw, 3.1rem); font-weight: 800; margin: 0; letter-spacing: .2px; line-height: 1.08; }
+      .top h1 .accent { color: var(--gold-deep); }
+      .top .sub { color: var(--ink-soft); font-weight: 600; margin: 8px 0 0; font-size: 1.05rem; max-width: 44rem; }
+      .top .sub b { color: var(--ink); }
+
+      /* ---------- Search ---------- */
+      .searchbar {
+        margin: 22px 0 6px; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap;
+      }
+      .searchbox {
+        flex: 1 1 260px; display: flex; align-items: center; gap: 10px;
+        background: var(--card); border: 2.5px solid var(--navy); border-radius: 999px;
+        padding: 4px 8px 4px 18px; box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) { .searchbox { border-color: var(--line); } }
+      .searchbox svg { flex: none; }
+      .searchbox input {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+        font: 700 1.05rem "Nunito", sans-serif; padding: 8px 0;
+      }
+      .searchbox input::placeholder { color: var(--ink-soft); font-weight: 600; }
+      .searchbox input:focus { outline: none; }
+      .searchbox .clear {
+        display: none; border: 0; background: var(--gold-soft); color: var(--ink);
+        border-radius: 999px; font-weight: 800; padding: 6px 14px; min-height: 2.25rem;
+      }
+      .searchbox.has-text .clear { display: block; }
+      .surprise {
+        border: 2.5px solid var(--navy); background: var(--gold); color: #1d2c47;
+        border-radius: 999px; font: 800 1rem "Baloo 2", sans-serif; padding: 8px 22px;
+        box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 8px;
+      }
+      .surprise:active { transform: translateY(2px); box-shadow: none; }
+
+      /* ---------- Section heads ---------- */
+      section { margin-top: 38px; }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .sec-head h2 { font-size: clamp(1.4rem, 3.4vw, 1.8rem); font-weight: 800; margin: 0; }
+      .sec-head .count { color: var(--ink-soft); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+      .linklike { background: none; border: 0; color: var(--gold-deep); font-weight: 800; font-size: 1rem; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+      /* ---------- Story of the Day ---------- */
+      .sotd {
+        border: 3px solid var(--navy); border-radius: 26px; overflow: hidden;
+        display: grid; grid-template-columns: 240px 1fr; box-shadow: var(--shadow);
+        background: var(--gold);
+      }
+      @media (prefers-color-scheme: dark) { .sotd { border-color: var(--line); } }
+      .sotd-art {
+        background: var(--red); color: #fdf6e3; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 6px; padding: 26px 14px; text-align: center;
+        background-image: radial-gradient(rgba(253,246,227,.16) 2.2px, transparent 2.3px);
+        background-size: 26px 26px;
+      }
+      .sotd-art .tape-no { font: 800 2.6rem "Baloo 2", sans-serif; line-height: 1; }
+      .sotd-art .tape-word { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+      .sotd-body { padding: 24px 26px 22px; color: #1d2c47; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px; background: #fdf6e3; color: #8a5d00;
+        border: 2px solid #1d2c47; border-radius: 999px; padding: 3px 12px;
+        font: 800 .82rem "Baloo 2", sans-serif;
+      }
+      .sotd-body h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin: 12px 0 6px; line-height: 1.15; }
+      .sotd-body p { margin: 0 0 6px; font-weight: 600; color: #4a3a10; }
+      .sotd-body .heroes-line { font-weight: 800; color: #6d5205; }
+      .sotd-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .btn-play {
+        border: 2.5px solid #1d2c47; background: #1d2c47; color: #fdf6e3; border-radius: 999px;
+        font: 800 1rem "Baloo 2", sans-serif; padding: 9px 22px; display: inline-flex; align-items: center; gap: 9px;
+      }
+      .btn-ghost {
+        border: 2.5px solid #1d2c47; background: transparent; color: #1d2c47; border-radius: 999px;
+        font: 800 1rem "Baloo 2", sans-serif; padding: 9px 20px; display: inline-flex; align-items: center; gap: 8px;
+      }
+      @media (max-width: 640px) {
+        .sotd { grid-template-columns: 1fr; }
+        .sotd-art { flex-direction: row; padding: 14px; }
+        .sotd-art .tape-no { font-size: 1.8rem; }
+      }
+
+      /* ---------- Hero cards ---------- */
+      .hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .hero-card {
+        border: 3px solid var(--navy); border-radius: 20px; padding: 16px 14px 13px; text-align: left;
+        color: #fdf6e3; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-height: 118px;
+      }
+      @media (prefers-color-scheme: dark) { .hero-card { border-color: rgba(253,246,227,.25); } }
+      .hero-card .medal {
+        width: 46px; height: 46px; border-radius: 50%; background: rgba(253,246,227,.92); color: var(--plum-deep);
+        display: flex; align-items: center; justify-content: center; font: 800 1.05rem "Baloo 2", sans-serif;
+        border: 2.5px solid rgba(29,44,71,.55);
+      }
+      .hero-card .hname { font: 700 1.08rem/1.2 "Baloo 2", sans-serif; }
+      .hero-card .hcount { font-weight: 700; font-size: .85rem; opacity: .85; margin-top: auto; }
+      .hero-card[aria-pressed="true"] { outline: 4px solid var(--gold); outline-offset: 2px; }
+      .hero-all { display: none; margin-top: 14px; flex-wrap: wrap; gap: 8px; }
+      .hero-all.open { display: flex; }
+      .chip {
+        border: 2px solid var(--navy); background: var(--card); color: var(--ink); border-radius: 999px;
+        padding: 7px 14px; font-weight: 800; font-size: .92rem; box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) { .chip { border-color: var(--line); } }
+      .chip[aria-pressed="true"] { background: var(--gold); color: #1d2c47; border-color: var(--navy); }
+
+      .filter-note {
+        display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px;
+        background: var(--gold-soft); border: 2px solid var(--gold-deep); border-radius: 14px; padding: 10px 16px;
+        font-weight: 700;
+      }
+      .filter-note.show { display: flex; }
+      .filter-note button { border: 2px solid var(--navy); background: var(--card); border-radius: 999px; font-weight: 800; padding: 4px 14px; }
+
+      /* ---------- Tape cards ---------- */
+      .tape-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+      @media (max-width: 380px) { .tape-grid { grid-template-columns: 1fr; } }
+      .tape {
+        background: var(--card); border: 2.5px solid var(--navy); border-radius: 22px; overflow: hidden;
+        box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      @media (prefers-color-scheme: dark) { .tape { border-color: var(--line); } }
+      .tape.playing { border-color: var(--gold-deep); box-shadow: 0 0 0 3px var(--gold), var(--shadow); }
+      .tape-label {
+        display: flex; align-items: center; gap: 12px; padding: 12px 16px 10px;
+        border-bottom: 2px dashed var(--line);
+      }
+      .reel { width: 15px; height: 15px; border-radius: 50%; border: 3px solid var(--ink-soft); flex: none; position: relative; }
+      .reel::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink-soft); }
+      .tape.playing .reel { animation: spin 2.4s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .tape.playing .reel { animation: none; } html { scroll-behavior: auto; } }
+      .tape-label .tno { font: 800 1rem "Baloo 2", sans-serif; letter-spacing: .04em; }
+      .tape-label .tstories { margin-left: auto; color: var(--ink-soft); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+      .tape-main { padding: 13px 16px 6px; }
+      .tape-main h3 { font-size: 1.28rem; font-weight: 700; margin: 0 0 4px; line-height: 1.22; }
+      .tape-main .also { color: var(--ink-soft); font-weight: 600; font-size: .94rem; margin: 0; }
+      .tape-main .also b { color: var(--ink); font-weight: 800; }
+      .tape-heroes { padding: 8px 16px 2px; display: flex; flex-wrap: wrap; gap: 6px; }
+      .htag {
+        background: var(--bg); border: 1.5px solid var(--line); color: var(--ink-soft);
+        border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 800;
+      }
+      .parts { padding: 12px 12px 14px; display: grid; gap: 8px; margin-top: auto; }
+      .part {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        border: 2px solid var(--navy); border-radius: 14px; padding: 8px 12px 8px 8px;
+        background: var(--bg-soft); color: var(--ink); font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { .part { border-color: var(--line); } }
+      .part .pbtn {
+        width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--navy); color: #fdf6e3;
+        display: flex; align-items: center; justify-content: center; border: 2px solid var(--navy);
+      }
+      .part .pmeta { min-width: 0; }
+      .part .pname { font: 700 1rem "Baloo 2", sans-serif; display: block; }
+      .part .ptitle { display: block; color: var(--ink-soft); font-size: .86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .part .eq { margin-left: auto; display: none; align-items: flex-end; gap: 2.5px; height: 18px; flex: none; }
+      .part .eq i { width: 4px; background: var(--gold-deep); border-radius: 2px; animation: eq 0.9s ease-in-out infinite alternate; }
+      .part .eq i:nth-child(1) { height: 60%; } .part .eq i:nth-child(2) { height: 100%; animation-delay: .25s; } .part .eq i:nth-child(3) { height: 45%; animation-delay: .5s; }
+      @keyframes eq { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
+      @media (prefers-reduced-motion: reduce) { .part .eq i { animation: none; } }
+      .part.current { background: var(--gold-soft); border-color: var(--gold-deep); }
+      .part.current .pbtn { background: var(--gold); color: #1d2c47; border-color: var(--gold-deep); }
+      .part.current .eq { display: flex; }
+      .part.paused .eq i { animation-play-state: paused; }
+
+      .empty {
+        display: none; text-align: center; padding: 44px 20px; border: 2.5px dashed var(--line);
+        border-radius: 22px; color: var(--ink-soft); font-weight: 700;
+      }
+      .empty.show { display: block; }
+      .empty .big { font: 800 1.3rem "Baloo 2", sans-serif; color: var(--ink); display: block; margin-bottom: 6px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 52px; border-top: 2px solid var(--line); padding: 22px 0 10px; color: var(--ink-soft); font-weight: 600; }
+      footer a { color: var(--gold-deep); font-weight: 800; }
+
+      /* ---------- Player bar ---------- */
+      .player {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: var(--player-bg); color: var(--player-ink);
+        border-top: 3px solid var(--gold);
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        transform: translateY(110%); transition: transform .28s ease;
+      }
+      .player.show { transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) { .player { transition: none; } }
+      .player-in { max-width: 1180px; margin: 0 auto; }
+      .player-top { display: flex; align-items: center; gap: 12px; }
+      .p-play {
+        width: 54px; height: 54px; flex: none; border-radius: 50%; border: 2.5px solid var(--gold);
+        background: var(--gold); color: #1d2c47; display: flex; align-items: center; justify-content: center;
+      }
+      .p-skip {
+        width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid rgba(253,246,227,.4);
+        background: transparent; color: var(--player-ink); display: flex; align-items: center; justify-content: center;
+      }
+      .p-skip:disabled { opacity: .35; }
+      .p-info { min-width: 0; flex: 1; }
+      .p-info .p-title { font: 700 1.08rem/1.25 "Baloo 2", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .p-info .p-sub { color: #c8cfdf; font-weight: 700; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .p-status { color: var(--gold); font-weight: 800; font-size: .82rem; min-height: 1em; }
+      .p-close { background: none; border: 0; color: #c8cfdf; font-size: 1.3rem; padding: 8px; line-height: 1; }
+      .p-speed {
+        border: 2px solid rgba(253,246,227,.4); background: transparent; color: var(--player-ink);
+        border-radius: 999px; font-weight: 800; padding: 5px 13px; flex: none;
+      }
+      .player-seek { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+      .player-seek .time { font-weight: 800; font-size: .85rem; min-width: 42px; text-align: center; color: #c8cfdf; }
+      .player-seek input[type="range"] { flex: 1; accent-color: var(--gold); height: 28px; }
+      .p-fallback { display: none; margin-top: 8px; font-weight: 700; font-size: .92rem; }
+      .p-fallback.show { display: block; }
+      .p-fallback a { color: var(--gold); font-weight: 800; }
+      .spin { animation: spin 1s linear infinite; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Rabbi Burston <span class="accent">Stories</span></h1>
+        <p class="sub">The complete story tapes, ready to listen. <b>150 tapes · 300 recordings</b> — every tape is a chapter story in two parts: Side A and Side B.</p>
+        <div class="searchbar">
+          <label class="searchbox" id="searchbox">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" stroke-width="2.6"/><path d="M16 16 L21.5 21.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Search a story or a hero…" aria-label="Search stories and heroes" autocomplete="off" />
+            <button class="clear" id="search-clear" type="button">Clear</button>
+          </label>
+          <button class="surprise" id="surprise" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.2L20 10l-5.9 1.8L12 18l-2.1-6.2L4 10l5.9-1.8z"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>
+            Surprise me
+          </button>
+        </div>
+      </header>
+
+      <section aria-labelledby="sotd-h">
+        <div class="sotd" id="sotd"></div>
+      </section>
+
+      <section aria-labelledby="heroes-h">
+        <div class="sec-head">
+          <h2 id="heroes-h">Meet a Hero</h2>
+          <button class="linklike" id="heroes-toggle" type="button" aria-expanded="false">See all heroes</button>
+        </div>
+        <div class="hero-grid" id="hero-grid"></div>
+        <div class="hero-all" id="hero-all"></div>
+      </section>
+
+      <section aria-labelledby="shelf-h">
+        <div class="sec-head">
+          <h2 id="shelf-h">The Story Shelf</h2>
+          <span class="count" id="shelf-count"></span>
+        </div>
+        <div class="filter-note" id="filter-note"></div>
+        <div class="tape-grid" id="tape-grid"></div>
+        <div class="empty" id="empty">
+          <span class="big">No tapes match that search</span>
+          Try a different story name — or a hero like “Baal Shem Tov”, “Rambam” or “Moshe”.
+          <div style="margin-top:14px"><button class="linklike" id="empty-clear" type="button">Show all 150 tapes</button></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>All 300 recordings stream from the shared tape collection on
+          <a href="https://drive.google.com/drive/folders/1iV6avM_j8w6UvUkKDuNqOamZDRERfnaD?usp=share_link" target="_blank" rel="noopener">Google Drive</a>.
+          If a side ever refuses to play here, use the Drive link in the player to open it there.</p>
+      </footer>
+    </div>
+
+    <div class="player" id="player" aria-label="Audio player">
+      <div class="player-in">
+        <div class="player-top">
+          <button class="p-play" id="p-toggle" type="button" aria-label="Play or pause"></button>
+          <button class="p-skip" id="p-prev" type="button" aria-label="Previous part">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg>
+          </button>
+          <button class="p-skip" id="p-next" type="button" aria-label="Next part">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z"/></svg>
+          </button>
+          <div class="p-info">
+            <div class="p-title" id="p-title">—</div>
+            <div class="p-sub" id="p-sub">—</div>
+            <div class="p-status" id="p-status" role="status"></div>
+          </div>
+          <button class="p-speed" id="p-speed" type="button" aria-label="Playback speed">1×</button>
+          <button class="p-close" id="p-close" type="button" aria-label="Close player">✕</button>
+        </div>
+        <div class="player-seek">
+          <span class="time" id="p-cur">0:00</span>
+          <input type="range" id="p-seek" min="0" max="1000" value="0" aria-label="Seek" />
+          <span class="time" id="p-dur">0:00</span>
+        </div>
+        <div class="p-fallback" id="p-fallback"></div>
+      </div>
+    </div>
+
+    <audio id="audio" preload="none"></audio>
+
+    <script>
+    "use strict";
+    const CATALOG = {"tapes":[{"n":1,"a":{"id":"1PwehIHCKkLLISf19AbtsNa6ulLtWOT0I","t":["The King's Birthday Mirror"],"h":["Ohr HaChaim HaKadosh"]},"b":{"id":"1gdAcsj6juhBnZgBQMlPsewl71yqp09R1","t":["The King's Birthday Mirror","The Eighty Witches"],"h":["Ohr HaChaim HaKadosh","Rabbi Shimon ben Shetach"]}},{"n":2,"a":{"id":"1RcjpawUQRFliatjeM8pkJ4WFmLN-FeYG","t":["The Rambam's Island Escape"],"h":["Rambam"]},"b":{"id":"1t0WjeVQ2na-8NIt80Ngwm4eMFVYDhI2i","t":["The Rambam's Island Escape","The Extra Minute"],"h":["French horn player","Rambam"]}},{"n":3,"a":{"id":"15dDkgXxMGjgPFV5r_pXWRMJIqSw_Zump","t":["A Neshama's Sacrifice"],"h":["The Baal Shem Tov"]},"b":{"id":"1zrmMAoGcns4GtDahgz7i1ytGeMqWRtlY","t":["A Neshama's Sacrifice","The Unhappy Stonecutter"],"h":["Stonecutter","The Baal Shem Tov"]}},{"n":4,"a":{"id":"1LkOs_SiZBqrYiRqWNgzQ8oZ1zbuziBrq","t":["Yitzchok HaGanav HaKadosh","The Monkey's Golden Treasure"],"h":["Reb Ephraim","Reb Yitzchok"]},"b":{"id":"1ZDpi74S5gNR-FCQKza-KBnJ7nuw73lgM","t":["The Monkey's Golden Treasure","Six Years of Wealth","Davening Before Supper"],"h":["Eliyahu HaNavi","Rabbi Yisa Saba","Reb Ephraim"]}},{"n":5,"a":{"id":"1eCNi6J8cyS2JxkDJmWSaunPG194CvsEU","t":["The Missing Husband","The King's Torah Question"],"h":["Reb Chaim","Reb Meir","The Alter Rebbe"]},"b":{"id":"1dqQvEgziM_k7zC1YJNKKBRSTijgi7xz0","t":["The King's Torah Question","A Shidduch Through Torah"],"h":["Reb Chaim","Reb Meir","The Alter Rebbe","Unnamed Tzadik","Yeshiva bochur"]}},{"n":6,"a":{"id":"1Yq-PsZKunMCf0Gtzjm_RuFOqabIDeZWm","t":["The Three Artists","The Rebbe's Dentist"],"h":["King","Reb Yankel","The Rebbe Rashab","Three artists"]},"b":{"id":"1VQE55HHaeSH99LfD3NC1mOWtZSKW2r73","t":["The Rebbe's Dentist","The Broken Sundial","The Lost Niggun"],"h":["Reb Yankel","The Alter Rebbe","The Rebbe Rashab"]}},{"n":7,"a":{"id":"1lIU84uBbHvH5HqwupK9JcTGfvhWA2EtK","t":["A Prescription for Money","The Healing Tears"],"h":["Avraham Ibn Ezra","Rambam"]},"b":{"id":"1h0R9r3WPosdwcaKRhAW_OI46vTHE364N","t":["Shmuli Saves the King"],"h":["Shmuli"]}},{"n":8,"a":{"id":"1ufhFTOI0UuJoGJEzQtONgrtNvu6zjvA4","t":["The Cat and Mouse","The Arizal's Royal Decree"],"h":["Arizal","Rambam"]},"b":{"id":"18S3-ZDa7QUARZAjLzIiTyd5LIqXlru2M","t":["The Arizal's Royal Decree","The Silver Coin"],"h":["Arizal","Reb Yankel"]}},{"n":9,"a":{"id":"17VkKqAB-3CLW-Z_w7X5Y9vBkuQmDbXiM","t":["The Poison Contest"],"h":["Dr. Salami","Rambam"]},"b":{"id":"159h-cmhHFwOTXexoCjHEXR1RBT6np763","t":["The Poison Contest","The Children's Tehillim","The Jealous Malachim"],"h":["Dr. Salami","Malachim","Rambam","Rebbe Maharash"]}},{"n":10,"a":{"id":"1eKjC6U40odoTedmghBNVOIZvizAGrd0I","t":["Fire on Har HaCarmel","The True Treasure","The Snake Queen"],"h":["Eliyahu HaNavi","Jewish Mishneh LaMelech","Rabbi Akiva"]},"b":{"id":"15xXQbgKng2Lses6qSifgYQVl570oHIpe","t":["The Snake Queen","The Two Hidden Treasures","The King's Ink Bottle"],"h":["Rabbi Akiva","Reb Avraham","The Baal Shem Tov","Unnamed Rabbi"]}},{"n":11,"a":{"id":"15PJfXCILVmoEv13GjWxfFAzjpVWPCMiy","t":["The Tzadik Wagon Driver"],"h":["Mitteler Rebbe","Reb Yosef","The Alter Rebbe"]},"b":{"id":"1XahMcNbByU7Vrf_4KaU9YpC5g0v7l6k6","t":["The Tzadik Wagon Driver","Abba Yudan's Treasure","Walking Through the Air"],"h":["Abba Yudan","Mitteler Rebbe","Rabbi Akiva","Rabbi Eliezer","Rabbi Yehoshua","Reb Yosef","The Alter Rebbe","The Baal Shem Tov"]}},{"n":12,"a":{"id":"1D0aTf4gkbgC68JifzH0GPDNC-YnV835k","t":["The Worst Poison"],"h":["Dr. Kamun","Rambam"]},"b":{"id":"1Pb0TmqX4pkfeTe6rcNnCSXCSh75_Gzef","t":["The Worst Poison","The Miracle of Oil"],"h":["Dr. Kamun","Elisha HaNavi","Ovadiah's wife","Rambam"]}},{"n":13,"a":{"id":"15wh2I9e2I4zihjOgFa8ECs90p0m7awUB","t":["The Rambam's Fiery Escape"],"h":["Rambam"]},"b":{"id":"10flVOD54EVeeZcDIHECRk5P9fdFEpQdE","t":["The Rambam's Fiery Escape","The Shabbos Tzimmes"],"h":["Rambam","Reb Chaim Yankel","The Alter Rebbe"]}},{"n":14,"a":{"id":"1DJTLj0JZylHNJKzuVpfFQyO0CXL2icF7","t":["The Miraculous Fire","The General's Mirror","One Piece of Chicken"],"h":["Rabbi Akiva Eiger","Shmuli","The Alter Rebbe","The Baal Shem Tov"]},"b":{"id":"1AnPnqV5M-IDeMY9JHjKGWunlq2Jdsmcd","t":["One Piece of Chicken","A Taste of Gan Eden"],"h":["Rabbi Akiva Eiger","Reb Chaim's wife","Reb Dovid","Shmuli","The Alter Rebbe"]}},{"n":15,"a":{"id":"1fvXtLqIaakrqF6oVIbO3drab4nF-3por","t":["The Story of His Life"],"h":["Reb Chaim","Reb Yaakov Yosef","The Baal Shem Tov"]},"b":{"id":"1tsZEZxLT1aoNkYOxt0w14xDkmRAVNsUB","t":["The Story of His Life","Dovid's Miraculous Anointing"],"h":["Dovid HaMelech","Reb Chaim","Reb Yaakov Yosef","Shmuel HaNavi","The Baal Shem Tov"]}},{"n":16,"a":{"id":"1JDsWZrzG_9vo_RyJ4I5O0CKnT-m5pTDE","t":["The Poritz's Sweet Revenge"],"h":["Reb Yankel the Melamed","The Baal Shem Tov"]},"b":{"id":"1CKsK_hwPd0fgrUKIWeRRDmCz_6U4xiQ9","t":["The Poritz's Sweet Revenge","The Power of Forgiveness"],"h":["Rabbi Abba","Reb Yankel the Melamed","The Baal Shem Tov"]}},{"n":17,"a":{"id":"1GE0GOaaJZMyNNIR6UGuKYkwLxqXDsK4Y","t":["The First Paroh"],"h":["Rikayon"]},"b":{"id":"18j0xyfDq-FKzUaDpIV6BrINUnEhmm1y5","t":["The First Paroh","The Missing Fish Middle"],"h":["Reb Shmuel","Rikayon","Unnamed Tzadik in Belgium"]}},{"n":18,"a":{"id":"1O-ekSnQ3p2j5GPx-aCF26ADMSW48CNoj","t":["The Two Tailors","Shevet Asher's Olive Oil"],"h":["Reb Yankel","Reuven and Shimon","Shevet Asher","The Alter Rebbe"]},"b":{"id":"1ZoCMNZVrD9e0tAQQxkyOIU7-Sq4nGuq9","t":["Shevet Asher's Olive Oil","Yitzchok's Hundredfold Harvest","Rufus and Rufina","The Generation of Enosh"],"h":["Enosh","His generation","Rabbi Akiva","Reb Yankel","Shevet Asher","Yitzchok Avinu"]}},{"n":19,"a":{"id":"1n-hGRzLwFcndQTPVrwx2Qp_UZ6Ey9jHg","t":["The Maharal's Miraculous Birth","Creating the Golem","The Golem's Flood","Razel's Miraculous Rescue"],"h":["Razel","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"1fztk1t9eYDX08K_Ifa6D7xsjwcTo2uqO","t":["Razel's Miraculous Rescue"],"h":["Razel","The Maharal of Prague","Yossele the Golem"]}},{"n":20,"a":{"id":"1g4dfsP2AGa2aEsnGPCiLA62o5a8e8xX7","t":["Razel's Miraculous Rescue","The Duke's Son"],"h":["Avraham the Ger","Razel","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"11ve5a8PN6uDUn6yUzaZeoc8AGtULzqQm","t":["The Duke's Son","The Five-Sided Palace"],"h":["Avraham the Ger","Razel","Tados","The Maharal of Prague","Yossele the Golem"]}},{"n":21,"a":{"id":"1Q5CNk5Eey3ry4BfcV2V9uwAE5yftHKn8","t":["The Five-Sided Palace"],"h":["Tados","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"1_udfw5Nh1pPEm6jU4AVXwWnuOs3EUI29","t":["The Five-Sided Palace","Alexander's Nightmares","The Hidden Golem","The Frierdiker Rebbe's Visit"],"h":["Alexander","Frierdiker Rebbe","Noda BiYehuda","Rabbi Yechezkel Landau","Tados","The Maharal of Prague","The Rebbe Rashab","Yossele the Golem"]}},{"n":22,"a":{"id":"1hz3b8hHNGQ2ZSy2dcx1izH62bjcIciFw","t":["The Bird That Witnessed","The Million-Dollar Egg"],"h":["Ben Ish Chai's era","Dovid HaMelech","Jewish merchant","Shlomo HaMelech"]},"b":{"id":"1zEqa9WRviCnz0GrVlV5NGSFc70LOAvLv","t":["The Million-Dollar Egg","The Laughing Yid","Entering Through the Window"],"h":["Dovid HaMelech","King","Shlomo HaMelech","Unnamed Yid","Unnamed father and son"]}},{"n":23,"a":{"id":"1YwjdQupD_Bs0eDmJTc8M2M8oYLuSWsqa","t":["Shabbos on Thursday"],"h":["Reb Chaim","Reb Shmelke"]},"b":{"id":"1R8FC8EOXwKTp36A88U7yZ0gh-P3rbV1u","t":["Shabbos on Thursday","Saving a Father's Neshama","The Four Wealthy Yidden"],"h":["Ben Kalba Savua","Ben Tzitzis HaKeses","Marta bas Baisus","Nakdimon ben Gurion","Rabbi Akiva","Reb Chaim","Reb Shmelke"]}},{"n":24,"a":{"id":"1zs4lU1Mcdf-EMNypT4mOnZYY6Tf_imQi","t":["Gavriel's Shining Coins","The Power of Bitachon"],"h":["Reb Chaim","Reb Gavriel and his wife","The Alter Rebbe","The Baal Shem Tov"]},"b":{"id":"16qZsCPf6NgRA8HYOSoe5cp8q5QKIijx0","t":["The Power of Bitachon","The Hidden Tzadik's Grave"],"h":["Reb Chaim","The Baal Shem Tov","Unnamed Tzadik Nistar"]}},{"n":25,"a":{"id":"1X6-ARGnqj2rmGcNk-0LwJLztypmXqed8","t":["The Shpoler Zeide's Dance"],"h":["Eliyahu HaNavi","Reb Avraham HaMalach","Shpoler Zeide"]},"b":{"id":"1kSR8IF0dQHXMPPH9u4AuF6Z84ibGtMSn","t":["The Shpoler Zeide's Dance","The Hidden Tzadik's Bracha","The Rejected Tzedakah"],"h":["Eliyahu HaNavi","Reb Avraham HaMalach","Reb Hillel Paritcher","Shpoler Zeide","The Alter Rebbe","Unnamed Tzadik Nistar"]}},{"n":26,"a":{"id":"1vy7Pa2hrIG8bSzC71qJJ_ubgrSQiEOYO","t":["The Spilled Milk","The Barrel of Water"],"h":["King","Reb Dovid","Residents of Grape Town","The Baal Shem Tov"]},"b":{"id":"1P4WTTIMCrqXt8HTnqJASOHDkYD3WLNNM","t":["The Barrel of Water","Connected Above","The Missing Cow"],"h":["Frierdiker Rebbe","King","Reb Meir of Premishlan","Residents of Grape Town","The Baal Shem Tov","The Rebbe Rashab"]}},{"n":27,"a":{"id":"1VgE6nbm72B6w_q2-xvkXc5fwnsb55iYz","t":["The Grateful Judge"],"h":["Reb Shmuel Brown","Rebbe Maharash"]},"b":{"id":"16BXhlFC9x0EK7l5Nm0rSOYKAZgbN3sJ2","t":["The Grateful Judge","The Miraculous Coffee"],"h":["Reb Shmuel Brown","Rebbe Maharash","Unnamed Tzadik"]}},{"n":28,"a":{"id":"1GoLqyrqffb4AgGS7xAz0swKN4wElLcRO","t":["The Ruined Shabbos","Rabbi Akiva's Kapara"],"h":["Rabbi Akiva","The Baal Shem Tov","Tzadik Nistar"]},"b":{"id":"1cktxUhXQkp8S8jNV-QTrxGHXiJS4ozPR","t":["The Ruined Shabbos","The Stolen Royal Apple","Torah Is Always New"],"h":["Frierdiker Rebbe","The Baal Shem Tov","The Rebbe Rashab","Tzadik Nistar","Yankele"]}},{"n":29,"a":{"id":"1MAX_CU6ayQ9OePt1Cbuzo5vFq2E5B4qo","t":["The Hidden Broom Maker"],"h":["Reb Binyomin","Reb Leib Sarah's","Tzadik Nistar"]},"b":{"id":"1IkjhifhBuCHnXAanaNeoBBN5pdcBafTx","t":["The Hidden Broom Maker","Figs for the King"],"h":["Elderly Jewish farmer","Emperor Hadrian","Reb Binyomin","Reb Leib Sarah's","Tzadik Nistar"]}},{"n":30,"a":{"id":"1BNlgqLnXx_f_vi77o7zftMVKAbm4HJUC","t":["The Hotel and Witches"],"h":["The Alter Rebbe","Unnamed chossid"]},"b":{"id":"1_Gnbgx4hLfHL3pOCA_ixwLt29Dfjmfw_","t":["The Hotel and Witches","The Rambam's Final Journey"],"h":["Rambam","The Alter Rebbe","Unnamed chossid"]}},{"n":31,"a":{"id":"1ScZW0rsmeyOEFDk6jwVC94EKXiHwIHTX","t":["The Sun Stood Still"],"h":["Nakdimon ben Gurion"]},"b":{"id":"1oK3XFYI9X2G4NP-PeSQ0FDCzpSXcDkfn","t":["The Disappearing Fish"],"h":["Rav of Rabat, Morocco"]}},{"n":32,"a":{"id":"13ChyD2j1FTPaDnAH6pSfwgbn_wFl7GFV","t":["The Forgotten Tzedakah Promise","The Power of Speech"],"h":["King","Reb Dovid","Reb Reuven","The Baal Shem Tov","Unnamed man"]},"b":{"id":"187-NZ_4QjakQFM5I4_WWT8xBEuWaIxmx","t":["The Power of Speech","The Hidden Medicine Book","The Burning Vinegar"],"h":["King","Rabbi Chanina ben Dosa","Shlomo HaMelech","Unnamed man"]}},{"n":33,"a":{"id":"1ZCqawtGDOxFnNS4i_Y_wcVHL60gfZ56b","t":["The Stolen Golden Coins"],"h":["Reb Baruch","Reb Yossel"]},"b":{"id":"1RDMNxhqo553K1SZC_jkp9sWGX3G3Vrnw","t":["The Stolen Golden Coins","The Chosson's Crooked Leg"],"h":["Reb Baruch","Reb Chaim","Reb Yossel"]}},{"n":34,"a":{"id":"1crfQ16XZbBINgJlx7v2QL4OnSZoEc5tA","t":["The Neshama in Beer","Reb Hillel's Chicken"],"h":["Reb Hillel Paritcher","Unnamed father and son"]},"b":{"id":"1FOnSDR1cotUMOZV0JsgiM323svhfH1Y5","t":["Reb Hillel's Chicken","The Salty Chicken Soup","The Song of Frogs","The Five Malachim"],"h":["Maggid of Mezritch","Rabbi Chanina ben Dosa","Reb Hillel Paritcher","Reb Levi Yitzchok of Berditchev","The Alter Rebbe"]}},{"n":35,"a":{"id":"1aXM1MGvy4GWxb_bP1rTAciCo8qzYxjol","t":["The Chossid's Lost Fortune","The Shepherd's Nickel","The Donkey's Diamond"],"h":["Lubavitcher Rebbe","Rabbi Shimon ben Shetach","The Baal Shem Tov","Unnamed chossid","Unnamed shepherd"]},"b":{"id":"1atbxTGW5j46MwfSR6Q_HCifML0vqFrrU","t":["The Donkey's Diamond","The Purpose of Living","Rocks in the Road"],"h":["Rabbi Shimon ben Shetach","Reb Zalman Aharon","Rebbe Maharash","The Rebbe Rashab","Unnamed farmer","Wise old man"]}},{"n":36,"a":{"id":"1g1EPHsUPQDnQrTi9gnLWYmR5_CUbRFEO","t":["The Hidden Tzadik of Titiev"],"h":["Maggid of Mezritch","Reb Aharon of Titiev"]},"b":{"id":"1x3XKOFeMggqsCepCthbVJSlRvnmoQS9M","t":["The Hidden Tzadik of Titiev","Kayin's Misunderstanding of Hashem"],"h":["Hevel","Kayin","Maggid of Mezritch","Reb Aharon of Titiev"]}},{"n":37,"a":{"id":"1jPX8DQYUxsxTKACXFOtJIXFGpTzHLh1V","t":["The Haunted Apartment"],"h":["Reb Baruch, Alter Rebbe's father","Reb Yoel Baal Shem"]},"b":{"id":"1yeSMI_XU8GXH0VkiMWhSFYRIXbaV5ekA","t":["The Haunted Apartment","Hershel the Goat","The Frogs and Stones"],"h":["Frogs of Mitzrayim","Reb Baruch, Alter Rebbe's father","Reb Hershel","Reb Yoel Baal Shem","The Baal Shem Tov","The Rebbe Rashab"]}},{"n":38,"a":{"id":"1cV2-ws0eokymascJfqts5vIpquy_Il05","t":["Nimrod's Secret Tunnel","Avraham's Miraculous Birth","Avraham Discovers Hashem"],"h":["Avraham Avinu","Ever","Nimrod","Noach","Shem","Terach"]},"b":{"id":"1sQcA4cAasYhSHsctKsDgfbtT_97Huyrk","t":["Avraham Discovers Hashem","Breaking Terach's Idols"],"h":["Avraham Avinu","Ever","Noach","Shem","Terach"]}},{"n":39,"a":{"id":"1sIUAiA1fjXBeVpL4fNgOt00sYNWf7Cd7","t":["Avraham's Fiery Furnace","The Elephant and Needle","Serving Hashem Without Reward"],"h":["Avraham Avinu","Haran","Nimrod","The Baal Shem Tov","Unnamed Tzadik"]},"b":{"id":"1AvUHDSlv0jbh_EpCoicr5VyhoQ3fGk8a","t":["Nimrod's Terrible Dream","Lech Lecha","Avraham's Test in Mitzrayim"],"h":["Avraham Avinu","Eliezer","Lot","Malach Gavriel","Nimrod","Paroh","Sarai"]}},{"n":40,"a":{"id":"1scAQtSTcasnvzVT2YJur-p9I9Z4K8TZw","t":["Avraham's Test in Mitzrayim","Lot Chooses Sedom"],"h":["Avraham Avinu","Lot","Malach Gavriel","Paroh","Sarai"]},"b":{"id":"1gTZqchwfn5HstZ49Hr4aSyDIaDvVH0b5","t":["Lot Chooses Sedom","The War of Four Kings"],"h":["Avraham Avinu","Eliezer","Lot","Og"]}},{"n":41,"a":{"id":"1NMBM0w6OlDSuL1X4_8KSkb3Wj7xSew71","t":["The War of Four Kings","Hagar the Princess","The Birth of Yishmael"],"h":["Avraham Avinu","Eliezer","Hagar","Lot","Og","Sarai"]},"b":{"id":"1IJueZuhi53VbYsVVXsG6O0HCm_b3wnH_","t":["Avraham's Bris Milah","The Lonely Yud","Avraham's Three Guests"],"h":["Avraham Avinu","Gavriel","Michoel","Moshe Rabbeinu","Refoel","Sarah","Yehoshua","Yishmael"]}},{"n":42,"a":{"id":"18gIHwmhpBW-tak81iAYPwroUJeMmrRWC","t":["Avraham's Three Guests","Eliezer in Sedom","Plitis's Secret Kindness","The Destruction of Sedom"],"h":["Avraham Avinu","Eliezer","Gavriel","Lot","Malachim","Michoel","Plitis, Lot's daughter","Refoel","Sarah"]},"b":{"id":"1lQ3HyrLqo7yUQrgCapewbC2cPvUxLYO1","t":["Avraham's Bris Milah","The Lonely Yud","Avraham's Three Guests"],"h":["Avraham Avinu","Gavriel","Michoel","Moshe Rabbeinu","Refoel","Sarah","Yehoshua","Yishmael"]}},{"n":43,"a":{"id":"1-6HbzW8cDLtEsY4NKVMEVzRPcUp1iAA0","t":["The Destruction of Sedom","Sarah and Avimelech","Yitzchok's Miraculous Birth","The Downfall of Og"],"h":["Avimelech","Avraham Avinu","Lot","Malachim","Moshe Rabbeinu","Og","Sarah","Yitzchok Avinu"]},"b":{"id":"1wIYUZy6kooQQod3Ifu0mN63kEc0gbsYV","t":["Yishmael in the Desert","Avraham Visits Yishmael","Akeidas Yitzchok"],"h":["Avraham Avinu","Hagar","Sarah","Yishmael","Yitzchok Avinu"]}},{"n":44,"a":{"id":"10eMRR0bPE5ovH93MqdlktajYWj6yG9P8","t":["Akeidas Yitzchok"],"h":["Avraham Avinu","Yitzchok Avinu"]},"b":{"id":"15QXwaKPzcQ1Wbab8IViIbijFB887Zu5Y","t":["Akeidas Yitzchok","The Passing of Sarah","Discovering Me_aras HaMachpelah"],"h":["Adam and Chava","Avraham Avinu","Ephron","Sarah Imeinu","Yetzer Hara","Yitzchok Avinu"]}},{"n":45,"a":{"id":"1P05MCIY5O4Yeb_RyPQwwSWGU2lBkZ8VL","t":["The Traveling Chanukah Flame"],"h":["Reb Baruch of Mezhibuzh","Reb Yankel"]},"b":{"id":"1mqnYCO8F_gXCh-nqYfIWt8SkempkFP22","t":["The Traveling Chanukah Flame","Chaim and the Bees"],"h":["Chaim","Reb Baruch of Mezhibuzh","Reb Yankel","Storyteller"]}},{"n":46,"a":{"id":"18MAwKfD38VxCji4C5iiFFUypwnNo-voL","t":["The Menorah in Snow"],"h":["Reb Pesachya","The Rebbe Rashab"]},"b":{"id":"1en-jqAm3N6xR0tEv6WaA-w5defCbBWF-","t":["The Menorah in Snow","Migdal Bavel"],"h":["Generation of the Dispersion","Reb Pesachya","The Rebbe Rashab"]}},{"n":47,"a":{"id":"1j1YWYjQUFtaP0I2iRqmEWANcP4IVXNUw","t":["The Two Wagon Drivers"],"h":["Reb Mottel","Velvel"]},"b":{"id":"1vEuj1biS-BbfoNpGyI-oMjWUN_GYwyjH","t":["The Unexpected Yom Tov","Torah Is the Spice","The Wild Cow"],"h":["Reb Levi Yitzchok of Berditchev","Torah","Unnamed farmer","Yetzer Hara"]}},{"n":48,"a":{"id":"1X2blrkWJwW0R2G1j_gGSoZHi6IIqrP_j","t":["The Shpoler Zeide's Wine","The Mysterious Seder Guest"],"h":["Eliyahu HaNavi (implied)","Reb Yankel","Shpoler Zeide","Unnamed Rav"]},"b":{"id":"1dH8QkaIfvYXuL4ZDts_exV-qVm5De9zZ","t":["The Seder with Goats"],"h":["Reb Baruch","Reb Chaim Yankel"]}},{"n":49,"a":{"id":"1HwKAbupsPW_iNfSAsEEIi6UbZLrc72yb","t":["The Million-Dollar Chandelier","The Hole in the Boat","The Fire Alarm Horn"],"h":["Poor boy","Shmuli","Unnamed farmer and son","Unnamed wealthy man"]},"b":{"id":"1l0vkibDYVDm0vN-R8woPmKbioSvJs_yV","t":["The Fire Alarm Horn","The Baal Shem Tov's Bear","The Sand and Waves"],"h":["Grains of sand","Ocean","The Baal Shem Tov","Unnamed farmer and son"]}},{"n":50,"a":{"id":"1PbHb-8uNskSJn3upqXP19Pyjgn83DaIJ","t":["Moishele and the Shofar"],"h":["Moishele (Peter)"]},"b":{"id":"15InGmojCXCiICX90IfHKt_snK97RIwqK","t":["Moishele and the Shofar","The Thundering Pushkas","The Greatest Weapon"],"h":["Moishele (Peter)","Reb Shimshon","The Baal Shem Tov","Unnamed Yid","World leaders"]}},{"n":51,"a":{"id":"16cvdS12KhgXat0fWSMbHRPgg8sK6Qmu1","t":["The Costly Yom Kippur Fish","Yonah and the Great Fish"],"h":["Reb Yitzchok and his wife","Yonah HaNavi"]},"b":{"id":"1cf7k15fQrDGQJIi-CQLO7wizoRCJnHu0","t":["Yonah and the Great Fish","Rabbi Akiva's Avinu Malkeinu"],"h":["Rabbi Akiva","Rabbi Eliezer","Yonah HaNavi"]}},{"n":52,"a":{"id":"1f9pOR1v97MroDjj-R840bYJW7WyWS5GY","t":["The Esrog From Gan Eden"],"h":["Reb Elimelech of Lizhensk","Reb Uri of Strelisk"]},"b":{"id":"1P94AYspb3oZ7s9x8wFxx5sy8g7A9sXrC","t":["A Hole Beneath His Seat","Prayers That Stay Below","Guarding the Mind's Door","The Poor Man Who Is Rich"],"h":["An unnamed boy and boat passengers","Chaim Yankel and Gittel","Reb Chaim","The Baal Shem Tov","an unnamed millionaire","an unnamed visitor"]}},{"n":53,"a":{"id":"1Ll-fzDOmKINXfbQ7tme1bh4-c1IhYAgY","t":["Lavan's Wedding Deception","Borrowing More Time for Chassidus"],"h":["Lavan","Leah","Rachel","Reb Avraham HaMalach","The Alter Rebbe","Yaakov Avinu"]},"b":{"id":"1HmV401_m_LACaci6W9HQ-FBDszJtbySJ","t":["Stealing Time for Torah","Outmaneuvering the Yetzer Hara","Adam Names the Animals","Hashem Clothes Adam and Chava","The Baal Shem Tov Chooses Burial","Waiting in the Wedding Line"],"h":["A person learning","The Alter Rebbe","people pursuing Torah study"]}},{"n":54,"a":{"id":"1wql4HYTTjKQXYXyWlyVNQgvq_hEUZjf_","t":["Naftali Finds His Way Back"],"h":["Naftali","Peter","The Baal Shem Tov"]},"b":{"id":"1utKw_Q3T-fgnQzTxcZDeEA1VNnFi2c0P","t":["Naftali Finds His Way Back","The Bone on the Path"],"h":["Naftali","Peter","Rabbi Yitzchok ben Elazar","The Baal Shem Tov"]}},{"n":55,"a":{"id":"1DVSSa99o87SkEQXnoIhJuYOagvgrmAp9","t":["Reb Simcha and the Prince"],"h":["Reb Simcha","The Baal Shem Tov","a prince"]},"b":{"id":"1OiqF62DLTtigs6helB0NpYs-zNHVF5ZL","t":["Reb Simcha and the Prince","Challah in the Empty Oven","The Golden Table Leg","Dancing Opens the Clouds"],"h":["Rabbi Chanina ben Dosa and his wife","Rabbi Chanina ben Dosa's wife","Reb Simcha","The Baal Shem Tov","a prince","joyful ch"]}},{"n":56,"a":{"id":"12Rxya4-TL9hF-iQOrgKTyk2FQKqqlysh","t":["Onkelos and the Roman Soldiers"],"h":["Onkelos HaGer"]},"b":{"id":"1l2mIJ9ivCaSRiWDKUKgFeDbjAdsDYChb","t":["Onkelos and the Roman Soldiers","Waiting for Mashiach's Feast","Rise Without Hurting Others"],"h":["An unnamed father and his children","An unnamed father and two sons","Onkelos HaGer"]}},{"n":57,"a":{"id":"1fGRVC-mx7iZ9qnyeJIZMv-5F9ebAlKzt","t":["The King's Ruined Banquets","The Joy of Being Jewish","Cards in the Guard's Pocket"],"h":["Napoleon","Rabbi Yehoshua ben Chananiah","Unnamed pickpockets and their prison guard","a Roman king","storyteller"]},"b":{"id":"1akMflUw852LxoVib3OjUeC6jPjL7HAix","t":["Cards in the Guard's Pocket","Mitzvos in Unexpected Places","The Source of Sweetness"],"h":["Unnamed pickpockets and their prison guard","storyteller and his students"]}},{"n":58,"a":{"id":"1wCCVJAlhE6_HZr0CKoTYypaKWYYYCyTn","t":["Naaman, Elisha, and Gehazi"],"h":["Elisha HaNavi","Gehazi","Naaman"]},"b":{"id":"1dq0GiG4lRaOlWXzjznjBKGYZ0Aq04PXO","t":["Naaman, Elisha, and Gehazi","Healing at the Alter Rebbe","Different Ways to Serve Hashem"],"h":["Alter Rebbe's attendant","An unnamed woman","Elisha HaNavi","Gehazi","Naaman","Napoleon","two unnamed Torah scholars"]}},{"n":59,"a":{"id":"10Ow5H1XJDTAVM0dKkpMOCtW1gI9NYPJg","t":["Eliyahu During the Drought","Finding Hashem Himself"],"h":["Eliyahu HaNavi","The Alter Rebbe","widow of Tzorfas","young Tzemach Tzedek"]},"b":{"id":"1EahvwSUPuemNOePvrrN6Pf_15yVLIBlW","t":["Lost Chickens Become Goats","Chanoch Walks With Hashem","The Long Short Road"],"h":["Chanoch","Rabbi Chanina ben Dosa and his wife","Rabbi Yehoshua ben Chananiah","a clever boy"]}},{"n":60,"a":{"id":"1AFyBF5gHX-PWatf6h2KjGn2FHQ_aW6mE","t":["A Pinch of Snuff","Charity Belongs to Its Recipient"],"h":["The Baal Shem Tov","a formerly wealthy man","storyteller and his students"]},"b":{"id":"1tzZ78G-z16ZKDiDz6LtYZBfLSkOvCV08","t":["Charity Belongs to Its Recipient","Haman's Family Saves the Jews","Rabbi Akiva's Heavenly Guarantors"],"h":["An unnamed father and his ten sons","Rabbi Akiva","a Roman woman","storyteller and his students"]}},{"n":61,"a":{"id":"1GHrUSRzFnRH2G_8HLzKPyhUbufw393hF","t":["Angels Guard the Brothers' Homes","A Cow at the Table","Prayers That Rise"],"h":["The Baal Shem Tov","Two unnamed brothers from Ashkelon","an unnamed man"]},"b":{"id":"1l4ld7s7LIrG58d3GAr0z4QTY_vFPgQ7o","t":["Joy After Losing Everything","Returning the Queen's Jewels","Opening the Door for Mashiach"],"h":["An unnamed child","Rabbi Shmuel bar Susrati","Reb Mendel","a Roman queen"]}},{"n":62,"a":{"id":"1jVgjsWrYyCh-AadhZXQ630fgjAJJtU5G","t":["The Well Digger's Daughter","The Baal Shem Tov's Slippers"],"h":["Avraham Avinu","Nechunya","Rabbi Chanina ben Dosa","The Baal Shem Tov","his attendant"]},"b":{"id":"1lmNBFQTfZCHvWT8P27POoq7KUMQXtIfR","t":["Kindness Reawakens Jewish Hearts","Welcoming the Forgotten Family","Rescuing Hidden Jewish Children"],"h":["An unnamed English Jew","An unnamed Holocaust survivor and rescuer","An unnamed host and visiting family","Holocaust survivors"]}},{"n":63,"a":{"id":"1w2JwQC3UYj5p5KTt3nTwsq4wkDABcq0D","t":["The Beggar's Hidden Greatness","Noach's Considerate Bird","A Coat Saves a Nation"],"h":["Noach","Rabbi Elazar ben Shamua","The Baal Shem Tov","Urshina bird","a shipwrecked Roman","an unnamed beggar"]},"b":{"id":"19Qn94JJhM2UeIlZnGx8oFO8K_xLCxlGZ","t":["A Poor Family's Missing Prayer","Respecting the Blind Teacher"],"h":["Rabbi Hoshaya","The Baal Shem Tov","an unnamed poor family","his son's blind teacher"]}},{"n":64,"a":{"id":"1Q248UgP4pWgDLGrj7nugpw-8cXhWYi2Z","t":["The Carefully Guarded Wine","The Surgeon Needs Hashem","The Misunderstood Flowerpot"],"h":["An unnamed tzadik and surgeon","Reb David","The Baal Shem Tov","Two unnamed friends"]},"b":{"id":"1uSVgdnZjXWi6bAipVPwQxd3AyY7NlMsM","t":["The Misunderstood Flowerpot","Frugal Living, Generous Giving","Mikveh Weakens Unholy Powers"],"h":["An unnamed chassid and shepherd","Barbuchin","Rabbi Akiva","Two unnamed friends"]}},{"n":65,"a":{"id":"1YfeXOC9v5ub7kMHbwmFePDQND_La94jA","t":["Three Joyful Shabbos Dances","Rabbi Tarfon Honors His Mother"],"h":["Rabbi Tarfon and his mother","Reb Shabsi and his wife","The Baal Shem Tov"]},"b":{"id":"1OfpanVFMTaqeAC3V-TiPgkVY8VRKMzSh","t":["Rabbi Akiva Judges Favorably","Wisdom Preparing for Redemption"],"h":["Lubavitcher Rebbe","Rabbi Akiva","Rabbi Shimon bar Yochai","his employer"]}},{"n":66,"a":{"id":"1G9IoFDb2wuwInJQXqI6l62V1wobwjmFx","t":["Torah Wealth Survives Shipwreck","Waiting for the Right Time"],"h":["An unnamed young Torah scholar","The Baal Shem Tov","ten tzadikim"]},"b":{"id":"1mk_n_8u3tS5n1cYYLRPx8iIKm887d9tA","t":["The Rich Man Summoned","Pulling the Other Rope End"],"h":["An unnamed tzadik and petitioner","Rav","an unnamed rich man and poor man"]}},{"n":67,"a":{"id":"11sqzOx_GcJ5Dwoe162NRI1maRCsJqAMN","t":["Rabbi Shimon's Years in Hiding"],"h":["Rabbi Elazar","Rabbi Shimon bar Yochai"]},"b":{"id":"1JMs2RQoyPNIebaw9IGYQYonFBLKjhF4A","t":["Rabbi Shimon's Years in Hiding","Rabbi Shimon Purifies Tiveria","The Butcher's Heavenly Portion"],"h":["Nanas the butcher","Rabbi Elazar","Rabbi Shimon bar Yochai","Rabbi Yehoshua"]}},{"n":68,"a":{"id":"1a8UHt3-b4lFIjQ0SzX9LExE8RMpIYobA","t":["Outwitting the Roman Decrees","Breaking Through in Torah"],"h":["An unnamed Torah scholar","Ben Temalyon","Rabbi Elazar ben Rabbi Yosi","Rabbi Shimon bar Yochai","Reuven ben Istrubali"]},"b":{"id":"1_JhqI4NJj4l-OXZve9W_Tfl0D_RYr7WP","t":["Nachum's Miraculous Dirt","Waiting for Father's Ship","Honoring a Troubled Mother"],"h":["An unnamed captain and his son","An unnamed tzadik and his mother","Nachum Ish Gamzu"]}},{"n":69,"a":{"id":"10dLkM9B4SjeGHdIzgGe-_nWadx67qsMt","t":["Daniel Reveals the Royal Dream","Four Boys Keep Kosher"],"h":["Azariah","Chananiah","Daniel","Mishael","Nevuchadnezzar"]},"b":{"id":"1LW44EFnc-zLa9xGCjPri8P8fLRYwwyjk","t":["Daniel Reveals the Royal Dream","Saved From the Fiery Furnace","Daniel in the Lions' Den"],"h":["Azariah","Chananiah","Chavakuk HaNavi","Daniel","Daryavesh","Mishael","Nevuchadnezzar"]}},{"n":70,"a":{"id":"1FiunadvY_mYnQybPWCgT0kSv60H46gkk","t":["Daniel in the Lions' Den","Titus and the Tiny Mosquito"],"h":["Chavakuk HaNavi","Daniel","Daryavesh","Titus"]},"b":{"id":"1duyMiP0251nW_BIgrkTI3EtNJokFVn9Y","t":["Titus and the Tiny Mosquito","Hillel Waits Patiently","Time Cannot Be Recovered"],"h":["An unnamed tzadik and boy","Hillel and his wife","Titus"]}},{"n":71,"a":{"id":"16TnRvjIsXHJlsrUwlGn1d2KJbOyO_uZs","t":["Rabbeinu Gershom's Royal Throne"],"h":["John","King Basil","Rabbeinu Gershom"]},"b":{"id":"1MQ0Ap1owki6qwRGFLn9AJoMrLOPRGFSE","t":["Rabbeinu Gershom's Royal Throne","The Beggars' Broken Egg"],"h":["John","King Basil","Rabbeinu Gershom","Reuven and Shimon, unnamed beggars"]}},{"n":72,"a":{"id":"1gZr39lzwqk95u0z4Vnwong-2LQTsuXMb","t":["Mud Tips the Heavenly Scales"],"h":["Rabbi Yisrael of Ruzhin","Reb Meir"]},"b":{"id":"1TiHWjmMqv6_z5DLxzUEEgIwogWe1tzbP","t":["Mud Tips the Heavenly Scales","Rabbi Chanina and the Snake","Careful Words of Truth"],"h":["Rabbi Chanina ben Dosa","Rabbi Yisrael of Ruzhin","Reb Meir","Unnamed truthful people"]}},{"n":73,"a":{"id":"1HQ32CUeAqAEstkdVV0SFRj9RLdBrKgZE","t":["The Miser's Green Nickel"],"h":["The Alter Rebbe","a wealthy man","orphaned bride and groom"]},"b":{"id":"1sldphcLeeET-UfNInr1snzjxFzu-BwGc","t":["Hashem Provides in the Desert","The Misunderstood Pretzel Bag"],"h":["An unnamed woman and stranger","Jewish people in the desert"]}},{"n":74,"a":{"id":"1ENpnEN1KR6C2xnBG-QUixiv3GdfBGJLY","t":["Medicine and a Jewish Name","The River Makes Way"],"h":["Count Radziwill","Pesach Tzvi","Rabbi Pinchas ben Yair","Reb Nissen","The Baal Shem Tov","two fellow travelers"]},"b":{"id":"1LBL2p_kxE-3b-n6jjCv26kXiSPpwzs1e","t":["The River Makes Way","Work Must Have Purpose","A Sukkah Saves a Child"],"h":["An unnamed prisoner","Rabbi Pinchas ben Yair","Reb Mottele of Yerushalayim","a king and laborer","two fellow travelers"]}},{"n":75,"a":{"id":"1DgNqxYlApfVEyWs5imoEwY7UkAtB6y_N","t":["Choosing a Child Over Wealth"],"h":["Eliyahu HaNavi","Reb Zundel and his wife"]},"b":{"id":"1a6F6TQU3zCSgM5Q9ujkaFH-T00Dkh9aR","t":["Music in the Treasure Room","Sensing Mashiach in the Air","Warmth Inside the Sukkah","Learning Through Repetition"],"h":["An unnamed artist","Belzer Rebbe","Rabbi Menachem Mendel of Horodok","Yisrael, a parable character","an unnamed king","story"]}},{"n":76,"a":{"id":"11ueljV2zggYvJPbtWkbhiQEh1yRMpnGB","t":["The Loan Inside the Cabbage","Washing Away Spiritual Selfishness"],"h":["Signor Di Fejuto","an Arab borrower","storyteller and his students"]},"b":{"id":"1etSkP65I9rzlyhjOFQyOIuAWcXJdrFDd","t":["The Mitzvah of Remaining Silent","Aravos on a Remote Island"],"h":["An unnamed Jewish traveler","Rabbi Yisrael","a banker"]}},{"n":77,"a":{"id":"1B3i-_kDdrdhWqRaaaugUcSSC_rMunRYn","t":["Reb Chaim Outsmarts the Officer"],"h":["Reb Chaim Farhi","a dishonest Damascus officer"]},"b":{"id":"1EpmYgGEJX0x05t-_LzwkHq4ca_9DMSLo","t":["Reb Chaim Outsmarts the Officer","The Rebbe Needs His Chassidim","Small Drops Build Wells"],"h":["Abba Shaul ben Botnis","Rabbi Elazar ben Tzadok","Reb Chaim Farhi","The Baal Shem Tov","a dishonest Damascus officer","his chassidim"]}},{"n":78,"a":{"id":"1BerEKI0pwdwIHAQ_qjjyBcHVLi6rMe9r","t":["The Fox in the Orchard","Measuring Growth on the Ladder"],"h":["A fox","Reuven and Shimon, parable characters"]},"b":{"id":"1OiTiZdCxdcKHBwymmRov4daE2nv_3dDj","t":["Prayer at the Mitteler Rebbe","Standing Before the True King"],"h":["An unnamed businessman, called Reb Chaim","An unnamed praying Jew","Mitteler Rebbe","a Roman officer"]}},{"n":79,"a":{"id":"1Z71SuR6IYzhy9W1DJTSUq1ChQ8nRDbUm","t":["Shlomo's Daughter Finds Her Match","Be Swift Like an Eagle"],"h":["Shlomo HaMelech","a poor young man","his daughter","storyteller and his students"]},"b":{"id":"1kJwH3WK06o4sxj4koknut3_FAkiyV0uo","t":["The Rambam Exposes Hidden Pride","Shoes That Danced With Torah"],"h":["Rambam","Simchas Torah celebrants","a clergyman"]}},{"n":80,"a":{"id":"1IO2lIGC38AX7EgToreHtG8rtLTHagyQ_","t":["Two Wives and Two Requests","Becoming a Vessel for Blessing"],"h":["Rabbi Yisrael of Ruzhin","Reb Baruch","Reb Berel","Reb Zalman Aharon","The Rebbe Rashab","an unnamed petitioner","their wives"]},"b":{"id":"1JycfvfEJ5DqOndVh7C2Popsaz03VbO9D","t":["The Vineyard's Broken Fence","Five Minutes With the Torah"],"h":["An unnamed rabbi and young man","An unnamed vineyard owner"]}},{"n":81,"a":{"id":"1CMw6l8eLh-Q-FEr_F2aPG-rV-U78g56j","t":["The Miser and His Neighbor","Time Is Irreplaceable"],"h":["Rabbi Meir of Premishlan","Reb Mattisyahu","Reb Moshe","storyteller and his students"]},"b":{"id":"11Y3cVGQ3Rmi7rFVgM7J7WO33A9Oz60KF","t":["The Mouse Saves a Merchant","The Alter Rebbe's Earlier Shofar","Living With Redemption Now"],"h":["An unnamed watch merchant","Lubavitcher Rebbe","The Alter Rebbe","an office worker","another tzadik","storyteller"]}},{"n":82,"a":{"id":"1PhU91FfcQF59Aluhdys1DeYXYKEJIyar","t":["Three Conditions for the Journey","Twenty Hours of Torah"],"h":["An elderly Torah scholar","Rebbe Maharash","an accompanying chassid"]},"b":{"id":"1Yy-ZKMuhbBkGFJKTzCIYtzwZH2NVkVPm","t":["Twenty Hours of Torah","Ima Shalom's Golden Pots","Two Hundred White Chickens"],"h":["An elderly Torah scholar","Ima Shalom","Jews of Tzfas","Rabbi Yosef Saragosi","a Roman challenger"]}},{"n":83,"a":{"id":"1pqO5NY1LoxIFKSl46ATZXhbGvOMmwxj3","t":["The Merchant Outwits the Robbers","Unexpected Goodness Brings Redemption"],"h":["An unnamed merchant","a dishonest innkeeper","storyteller and his students"]},"b":{"id":"1L9t-mzFlSNf0JbOlTM5yLZgmVKR9v1qx","t":["Choni Draws a Circle","Seventy Years of Sleep","Appreciating the Good We Receive"],"h":["Choni HaMe'agel","Two boys in a parable","a tree planter","generation of the Flood"]}},{"n":84,"a":{"id":"1eAAJKl-4P01ShtWpYcsenHgHxjdFpjg-","t":["One Ruble Buys Olam Haba","Creation for Avraham"],"h":["Avraham Avinu","Yankel","a wealthy man and his wife","his Rebbe","storyteller"]},"b":{"id":"1vH7OsdvOkqbnCxejwhsJPiq-L8Ney_lJ","t":["Reb Shmuel Throws Away Dinner","Rabbi Akiva Laughs at Ruins","Reb Mendel in Prison"],"h":["Alter Rebbe's chassidim","Rabbi Akiva","Reb Mendel","Reb Shmuel Munkes","fellow sages"]}},{"n":85,"a":{"id":"1UhXmp5_8rk_uSwNcCT_jEQJ8p6vGMVfv","t":["The Widow's Missing Golden Coins","Devorah Leah Saves Her Father","Potato Tefillin"],"h":["An unnamed widow and dishonest custodian","Devorah Leah","The Alter Rebbe","young Tzemach Tzedek"]},"b":{"id":"1A1KwgYgQdASF0SdK0velaOeth-XcH9t5","t":["Potato Tefillin","The Child Remembers Chassidus","Water on a Hot Journey","Chicken Cannot Become Fish"],"h":["An unnamed Jew and clergyman","Reb Mendel","The Alter Rebbe","The Baal Shem Tov","young Tzemach Tzedek"]}},{"n":86,"a":{"id":"1aGDaHlyG48LF3mECVCjk5DhRdBrwi4Z8","t":["Two Brissim and a Father's Life","The Rope and the Box"],"h":["Reb Shlomo","Unnamed people trapped in a pit","a seriously ill father"]},"b":{"id":"1osfJhtQdu8c9aJNeomNCZTKGpPS5uHrC","t":["Silence Protects the Person","The Tzemach Tzedek Rearranges Furniture","Holiness in the Small Details"],"h":["An unnamed Rebbe and skeptical","Rabban Shimon ben Gamliel","Tzemach Tzedek","his newly married son and daughter-in-law","storyteller"]}},{"n":87,"a":{"id":"1eAuQHZ0X2Zo9A5qPVpIOTBos41MOsJze","t":["The Letter Sixteen Years Later","A Golden Coin Given Discreetly"],"h":["Avigdor","Rabbi Elazar","Rabbi Shimon bar Abba","Reb Tzadok of Brody","The Baal Shem Tov"]},"b":{"id":"1hC4x82WKmxWHNFld0k_rkmDC5WS4g7ft","t":["A Golden Coin Given Discreetly","The Roman's Plot Against a Judge","Shabbos Brings Its Blessing"],"h":["Rabbi Elazar","Rabbi Shimon bar Abba","Rabbi Yonasan","Reuven and Shimon, parable characters","an unnamed Roman"]}},{"n":88,"a":{"id":"11kFNCWs_Jp4KJNu4by1Ruto7dNd-TUBi","t":["Achashverosh's Grand Celebration","Vashti's Cruelty and Downfall"],"h":["Achashverosh","Jewish servants","Mordechai HaTzadik","Vashti"]},"b":{"id":"1GtPIWcTU_k0Z9lpxavyXyb5rpSUo4peG","t":["Vashti's Cruelty and Downfall","Esther Becomes Queen","Mordechai Uncovers the Poisoning Plot"],"h":["Achashverosh","Bigsan","Esther","Esther HaMalka","Jewish servants","Mordechai HaTzadik","Seresh","Vashti"]}},{"n":89,"a":{"id":"15Sb2HccHUm66uklvLarYdbcWC7spoQ9O","t":["Mordechai Uncovers the Poisoning Plot","Haman's Deadly Decree"],"h":["Achashverosh","Bigsan","Esther","Haman","Mordechai HaTzadik","Seresh"]},"b":{"id":"1dyVbrctw6nNAhVQXHdvdgrXSWQLmbdAF","t":["Haman's Deadly Decree","The Wood for Haman's Gallows"],"h":["Achashverosh","Haman","Mordechai HaTzadik","Parshandasa","Zeresh"]}},{"n":90,"a":{"id":"1gkb3TOTfuNeztGi_Z41aedLDroNvQ9l2","t":["Mordechai's Unexpected Royal Parade"],"h":["Achashverosh","Haman","Mordechai HaTzadik"]},"b":{"id":"1nERAX2CovH1O1Ifea8855rBmgAu0moZ1","t":["Mordechai's Unexpected Royal Parade","Esther Turns the Decree Around","Tzitzis Reawakens a Jewish Heart"],"h":["Achashverosh","Esther HaMalka","Frierdiker Rebbe","Haman","Mordechai HaTzadik","an unnamed young emissary"]}},{"n":91,"a":{"id":"1oGTiXGqKv7Ubg8KaEdsF32Jg4nSmTvyF","t":["Dabash Returns to Jewish Life","Two Visitors to the Palace"],"h":["A king and two visitors","Dabash, a robber chief","The Baal Shem Tov"]},"b":{"id":"1Cb4pABy33LPkjeL7YCNgaxSJFO9FnOl3","t":["Dabash Returns to Jewish Life","Two Visitors to the Palace","Milk With the Tea","Reb Itche Senses Something Wrong"],"h":["A king and two visitors","An unnamed tzadik and host","Dabash, a robber chief","Reb Itche th","The Baal Shem Tov"]}},{"n":92,"a":{"id":"1fHveaHJZj4I4v-ZAk6ZHcFzvdxyD6qzj","t":["Forgiveness for a Broken Promise"],"h":["An unnamed chassid, called Reb Shmuel","Chozeh of Lublin","Kozhnitzer Maggid"]},"b":{"id":"1IPhFaVV61XG_7aB1K1Wx2XF7x05YnP0T","t":["Forgiveness for a Broken Promise","The Beginnings of Misused Music","Torah Between Customers"],"h":["An unnamed chassid, called Reb Shmuel","Chozeh of Lublin","Kozhnitzer Maggid","Two unnamed shopkeepers","Yaval","Yuval","a righteous boy"]}},{"n":93,"a":{"id":"1fqJwYelwdpKiUzBZYteJcJHvahqZC1Xm","t":["The Mechanic's Hat Shop"],"h":["The Rebbe Rashab","an unnamed mechanic and his wife"]},"b":{"id":"131fl572EFZp-HAnvubvceneTvScBFMOg","t":["The Mechanic's Hat Shop","A Bridal Custom Saves a Life"],"h":["An unnamed bride","The Rebbe Rashab","an unnamed mechanic and his wife"]}},{"n":94,"a":{"id":"1bfaqUDBuXWW6IKRmA_9dLcRK9NHS6UCe","t":["The Soldier Who Heals Children"],"h":["Kozhnitzer Maggid","a deceased Jewish soldier"]},"b":{"id":"1M-fLqnXv_nvVbQhZgEz7-e-0kZeqEl3L","t":["Yerushalayim Explains the Korbanos","An Unexpectedly Luxurious Meal"],"h":["An unnamed visitor","Rava","a formerly wealthy poor man","sages of Yerushalayim"]}},{"n":95,"a":{"id":"1Yldf1TmWfQbznsT7lMiiWn0zf3LXVylb","t":["The Beggar Whose Blessings Work"],"h":["An unnamed tailor","The Baal Shem Tov"]},"b":{"id":"1TJwno9_HON6Co77Q0ZlWEuNpImG4i4a3","t":["The Beggar Whose Blessings Work","The Yetzer Hara Has No Rival"],"h":["An unnamed tailor","Rabbi Naftali of Ropshitz","The Baal Shem Tov","his young son Eliezer"]}},{"n":96,"a":{"id":"12pDvBlKDyNhIsoZ4EYgsyP6WiJMACvRp","t":["The Wife's Most Precious Possession","The Host Who Refused Shelter"],"h":["An unnamed Rebbe","Rabbi Shimon bar Yochai","Reb Chaim, an estate manager","a childless couple"]},"b":{"id":"10xs6M0lGZsl_A1VEPxKdnXoKN-Ttb871","t":["The Host Who Refused Shelter","The Baal Shem Tov's Giant Frog"],"h":["An unnamed Rebbe","Reb Chaim, an estate manager","The Baal Shem Tov","a soul reincarnated as a frog"]}},{"n":97,"a":{"id":"1Ppu7wM5ncoTHyUeC2bG8kJW2OAJCHLUq","t":["The Rabbi Seeks Schwarze Wolf","Chiram's Arrogant Ambitions"],"h":["King Chiram of Tzor","Rav of Tchentzikov","Schwarze Wolf","Yechezkel HaNavi"]},"b":{"id":"114vNtrrgkPf5zYJWng-SOucCmD7vDYLp","t":["Chiram's Arrogant Ambitions","Kings Brought Down From Pride","Joy in a Prison Cell"],"h":["King Chiram of Tzor","King Yoash","Nevuchadnezzar","Reb Elimelech","Reb Zusha","Yechezkel HaNavi"]}},{"n":98,"a":{"id":"1JWxbH6M8GzBYydv66heM_8H-7a4uCcZ2","t":["Eliezer Seeks Yitzchok's Bride"],"h":["Avraham Avinu","Eliezer","Rivka","Yitzchok"]},"b":{"id":"1gghuQ_Jvb-HxnurhGeRaC-r2zK8x1BxB","t":["Sarah's Life Continues","Yaakov and Esav Grow Apart"],"h":["Esav","Rivka","Sarah Imeinu","Shem","Yaakov","Yitzchok"]}},{"n":99,"a":{"id":"1sj3O9hpeLOIw6hVo1yroHds_eu0HJXDE","t":["Yaakov Buys the Birthright","Yaakov's Ladder of Exile"],"h":["Esav","Yaakov Avinu","malachim"]},"b":{"id":"1BSvi-ztyKOGDDcu3h85DTo2sTLSCOnsU","t":["Yaakov's Ladder of Exile","Yaakov Leaves Lavan"],"h":["Lavan","Rachel","Yaakov Avinu","malachim"]}},{"n":100,"a":{"id":"1mXQ1ppozt7Uqsg6ic-0M1TO1_9O6rpqd","t":["Lavan Loses Yaakov's Blessings","Wrestling With Esav's Angel","Yaakov Meets Esav"],"h":["Esav","Esav's angel","Lavan","Yaakov Avinu"]},"b":{"id":"1SggkmD-PqCRB_fCCdlcmSVCchBRRJYdB","t":["Yaakov Meets Esav","Dina Taken to Shechem"],"h":["Dina","Esav","Levi","Shimon","Yaakov Avinu"]}},{"n":101,"a":{"id":"1Sz5sNY-kOuX4m-ynBb2Jq-W8i0nI9w1a","t":["Rachel's Passing and Lasting Prayer","Yosef Sold by His Brothers"],"h":["Jewish exiles","Rachel Imeinu","Yaakov Avinu","Yosef HaTzadik","Yosef's brothers"]},"b":{"id":"1FZD18l_Ct41ROVreJ9PjhKpHLKyvRcQI","t":["Yosef Sold by His Brothers","Blessings in Potiphar's House","Yosef Resists Potiphar's Wife"],"h":["Potiphar","Potiphar's wife","Yaakov Avinu","Yosef HaTzadik","Yosef's brothers"]}},{"n":102,"a":{"id":"1yKU6DNIdgVxaBjXMaj5Fc5HrM4OSkxT6","t":["Yosef Resists Potiphar's Wife","Two Royal Servants Dream","Pharaoh's Dreams Bring Yosef Freedom"],"h":["Gavriel HaMalach","Pharaoh","Pharaoh's cupbearer and baker","Potiphar's wife","Yosef HaTzadik"]},"b":{"id":"1ESMgeP8ttahglaitfIQZb2NZ_tnoxBZP","t":["Pharaoh's Dreams Bring Yosef Freedom"],"h":["Gavriel HaMalach","Pharaoh","Yosef HaTzadik"]}},{"n":103,"a":{"id":"1V7Sdidi55xUgD9siKyNuNkOnjGNDpV72","t":["Yosef Stores the Harvest","The Brothers Accused of Spying"],"h":["Pharaoh","Yaakov Avinu","Yosef HaTzadik","Yosef's brothers"]},"b":{"id":"1I11ZK3zHHMTTwzA3hRCjcXFzVIubjcdT","t":["The Brothers Accused of Spying","Binyamin and the Hidden Brother"],"h":["Binyamin","Yaakov Avinu","Yosef HaTzadik","Yosef's brothers"]}},{"n":104,"a":{"id":"1BEOTqntLmbMhGs-wan-AFGQe79PjPQw7","t":["Binyamin and the Hidden Brother","The Goblet Tests the Brothers","Yosef Reveals Himself"],"h":["Binyamin","Yehuda","Yosef HaTzadik","his brothers"]},"b":{"id":"1kjsdamGtoNYs47034_SirGGqxxvA-Htt","t":["Serach Sings the Good News","Yaakov's Family Enters Mitzrayim"],"h":["Serach bas Asher","Yaakov Avinu","Yaakov's family","Yosef HaTzadik","Yosef's brothers"]}},{"n":105,"a":{"id":"1MwN_Xdfsh2GC3W5bkpXEIeGi0leZYllh","t":["Pharaoh's Deceptive Building Project","Work Without Accomplishment"],"h":["A king and laborer","Jewish people in Mitzrayim","Pharaoh","an unnamed prisoner"]},"b":{"id":"18KAjwvipjdLClBmeK_0XMkdddk3Qf0pG","t":["Work Without Accomplishment","Hashem Protects the Jewish Babies"],"h":["A king and laborer","Jewish mothers and children","Pharaoh","an unnamed prisoner"]}},{"n":106,"a":{"id":"1zyjAOezqrUz9hlzGfxrfVF6-APporuwK","t":["Hashem Protects the Jewish Babies","Moshe's Birth and Rescue","The Crown and the Coals","Moshe Defends and Escapes"],"h":["Aviram","Basya","Dasan","Jewish mothers and children","Miriam","Moshe Rabbeinu","Pharaoh","Yocheved","young Moshe"]},"b":{"id":"1TReWR0NXoXiZxYbaF7yT9u9nRS8i_FMs","t":["Moshe Defends and Escapes","A Shepherd Fit to Lead","The Burning Bush and the Mission"],"h":["Aharon HaKohen","Aviram","Dasan","Moshe Rabbeinu","Pharaoh"]}},{"n":107,"a":{"id":"1it3QLT24fFpCvCzmBLBemOzCfYmAl7RA","t":["The Burning Bush and the Mission","Pharaoh Makes Slavery Harder"],"h":["Aharon HaKohen","Moshe Rabbeinu","Pharaoh"]},"b":{"id":"1kfMFJkv9AoCn1d2uMPG_SqZOOR6XPFHj","t":["Pharaoh Makes Slavery Harder","The Staff Swallows the Staves","Blood, Frogs, and Lice"],"h":["Aharon HaKohen","Egyptian magicians","Moshe Rabbeinu","Pharaoh"]}},{"n":108,"a":{"id":"1cjM0hGbkJL96Mchz_3ZBaGBOrfGlM9ef","t":["The Plagues Intensify","Everyone Must Leave Mitzrayim"],"h":["Aharon HaKohen","Moshe Rabbeinu","Pharaoh"]},"b":{"id":"1sd3eVL4BRK7ML9udglz1GS97HXRTkGY-","t":["Locusts and Thick Darkness","Preparing for the First Pesach"],"h":["Egyptian firstborn","Jewish people","Moshe Rabbeinu","Pharaoh"]}},{"n":109,"a":{"id":"1WNfF6Utr1YsM0VXeauCxxTVw4Xjtt-nk","t":["Preparing for the First Pesach","Leaving Mitzrayim With Yosef"],"h":["Egyptian firstborn","Jewish people","Moshe Rabbeinu","Pharaoh","Yosef HaTzadik"]},"b":{"id":"113REs9aZneIk5InygA5tRgzMLjuu3Hqi","t":["Matzah and Humility","The Sea Opens","Mann From Heaven"],"h":["Jewish people","Moshe Rabbeinu","Pharaoh","storyteller"]}},{"n":110,"a":{"id":"1Ra6xbANgYWS1g3OxdYYtvBajoByzfYId","t":["Mann From Heaven","The Baal Shem Tov's Charity","A Knock and Complete Trust","Double Food Before Shabbos","The Birds Foil Dasan's Trick"],"h":["Aviram","Dasan","Jewish people","Moshe Rabbeinu","The Baal Shem Tov","an unnamed householder"]},"b":{"id":"1xIdkWeYfV4KpszeYKG7tM0TmtvYIZmTc","t":["The Birds Foil Dasan's Trick","Eretz Yisrael's Promise","Yisro's System of Judges"],"h":["Aviram","Canaan","Dasan","Jewish people","Moshe Rabbeinu","Shem","Yisro"]}},{"n":111,"a":{"id":"1ZFhVrULNvrI2kmDBHlO-mZSR69Nfiaw9","t":["Yisro's System of Judges","Matan Torah and the Angels","The Baal Shem Tov Crosses Water","The Sugar Factory's Kashrus","Hearing Several Things at Once"],"h":["An un","Jewish people","Moshe Rabbeinu","The Baal Shem Tov","Yisro","malachim","robbers"]},"b":{"id":"1q7YHyCz8FQ9z2tMrNbWjzlT03qRJuWaB","t":["The Precious Silver Menorah","Robbers on the Prayer Train"],"h":["Rabbi Moshe Leib of Sassov","Reb Yechiel","Reb Zusha","Two unnamed chassidim"]}},{"n":112,"a":{"id":"16PeEJ7T4R2ir-BhER_WoA1wzJef9xxMd","t":["Big Igor Trapped in the Box"],"h":["Big Igor","Reb Baruch of Mezhibuzh","an innkeeper's daughter"]},"b":{"id":"15j5A5_M7fB2vR_wC_1q8NBE5xXCxANZ5","t":["Big Igor Trapped in the Box","The Merchant and His Horses","Eliyahu Tests a Generous Host"],"h":["An unnamed tzadik","Big Igor","Eliyah","Reb Baruch of Mezhibuzh","Reb Eliezer and his wife","a merchant","an innkeeper's daughter","wagon driver and horses"]}},{"n":113,"a":{"id":"1wseJRGiV7Rq6JGRXubNdya5wzbVQBgzl","t":["A Sheepskin for Count Potocki"],"h":["Count Potocki","The Baal Shem Tov","an unnamed estate manager"]},"b":{"id":"1QJk2JNTbHUjfdH8FPI_VZj0jqcC8nkyO","t":["The Lottery Blessing","The Chozeh's Unknowing Guest"],"h":["Chozeh of Lublin","Rabbi Levi Yitzchok of Berditchev","a wealthy chassid","an unnamed messenger"]}},{"n":114,"a":{"id":"1V5mwvigGMEhjCj2QSATg4GzimutUBFSE","t":["The Miser's Hidden Generosity"],"h":["Rabbi Levi Yitzchok of Berditchev","an unnamed benefactor"]},"b":{"id":"1vOLf-kkXVgDU6HIy2ncNpO7RzOyAzb7R","t":["The Miser's Hidden Generosity","Yehudis Saves Her Town"],"h":["Rabbi Levi Yitzchok of Berditchev","Yehudis","an enemy general","an unnamed benefactor"]}},{"n":115,"a":{"id":"1VHMkyduEDeGzYFArbHr7Q807fRrMxGL-","t":["Big Elmer Misses the Train","The Unprepared Wedding Guest"],"h":["Big Elmer","Chaim and Shmuel, parable characters"]},"b":{"id":"1yhmpfmmVMfF4Ybd6zR7Y4ZvQrVlmaxli","t":["The Unprepared Wedding Guest","The Beggar Beside Reb Hillel"],"h":["Chaim and Shmuel, parable characters","Reb Hillel of Paritch","an unnamed tailor"]}},{"n":116,"a":{"id":"14BFpeVObVyyF2GzNuS8pYX7XTCXAbIkL","t":["Two Friends Discover Chassidus"],"h":["Arizal","Reb David of Nikolaev","Reb Meir","The Baal Shem Tov"]},"b":{"id":"1841AfwPVjrPQlgrn2p9OWDz6ItzVEb8M","t":["Two Friends Discover Chassidus","Kiddush Levanah on a Prison Boat","Peer Pressure and the Ice Cream"],"h":["An unnamed boy","Arizal","Reb David of Nikolaev","Reb Meir","The Alter Rebbe","The Baal Shem Tov","a prison boat officer","his parents and cl"]}},{"n":117,"a":{"id":"1iUOARspv6Sx-hRgeWT3_US2RZOmRuLns","t":["The Midwife Switches the Babies"],"h":["Esther the midwife","The Maharal of Prague","Yossele the Golem","two Berel families"]},"b":{"id":"1X183K4Kp7I_sARtsF6vHoPd_VkVjODrA","t":["The Midwife Switches the Babies","Horses Fighting Their Reflection"],"h":["Esther the midwife","Rabbi Meir of Premishlan","The Maharal of Prague","Yossele the Golem","an anxious petitioner","two Berel families"]}},{"n":118,"a":{"id":"1fpzUIlLcUoGn2ZVWaK7RbatcTNetYUcJ","t":["The Maharal Waits for His Bride","The Golem Goes Fishing","The Tannery Worker's Blood Libel"],"h":["Henry","Karl","Kozlik","Perel Reich","Reb Aharon Ginz","Reb Shmelke Reich","The Maharal of Prague","Yadviga Kozlovs","Yossele the Golem","young Maharal"]},"b":{"id":"1pbsE8zksqOL6z73QqOaEdLTCeDWWkD2e","t":["The Tannery Worker's Blood Libel"],"h":["Henry","Karl","Kozlik","Reb Aharon Ginz","The Maharal of Prague","Yadviga Kozlovsky"]}},{"n":119,"a":{"id":"1Wvp_zVv2jQeij7RQbFnJjyNGDmSBMI3H","t":["The Tannery Worker's Blood Libel"],"h":["Henry","Karl","Kozlik","Reb Aharon Ginz","The Maharal of Prague","Yadviga Kozlovsky"]},"b":{"id":"1YF0jKXZmIwEMF_9B_4AwixLwXuz_xdhb","t":["Waiting in the Wedding Line","The Tannery Worker's Blood Libel"],"h":["Henry","Karl","Kozlik","Rabbi Levi Yitzchok of Berditchev","Reb Aharon Ginz","The Alter Rebbe","The Maharal of Prague","Yadviga Kozlovsky"]}},{"n":120,"a":{"id":"1U3gKowm9aPVg9G7flY8cOpljbGyQXdJg","t":["The Tannery Worker's Blood Libel"],"h":["Henry","Karl","Kozlik","Reb Aharon Ginz","The Maharal of Prague","Yadviga Kozlovsky"]},"b":{"id":"1hlm3q5OlXmojFenMDFSJJyaIgZhRWUGa","t":["The Tannery Worker's Blood Libel","The Stone That Prayed"],"h":["Henry","Karl","Kozlik","Rabbi Chanoch Henoch of Alesk","Reb Aharon Ginz","The Maharal of Prague","Yadviga Kozlovsky"]}},{"n":121,"a":{"id":"1KzMWF6oJSCTHEpqPWDMBDOJ3xNXk5jM_","t":["The Island of Shabbos Souls"],"h":["Reb Avraham","The Baal Shem Tov","island's rabbi"]},"b":{"id":"1leQ5L4VrY7HiH-61QWYXPd1wSMAkMNYj","t":["The Island of Shabbos Souls"],"h":["Reb Avraham","The Baal Shem Tov","island's rabbi"]}},{"n":122,"a":{"id":"17ozNGO6h4KFqDFrVIu5AmtyHYIdjXEaD","t":["The Theater Cleaner and the Tanya"],"h":["Karl, a hidden tzadik","The Alter Rebbe","an unnamed businessman"]},"b":{"id":"1hScmmUrYCXNITkW6NSMtt8ccNVIyA3--","t":["The Theater Cleaner and the Tanya","One Lifetime's Special Mission"],"h":["Karl, a hidden tzadik","The Alter Rebbe","an unnamed businessman","storyteller and his students"]}},{"n":123,"a":{"id":"1M6aSCJlWuy-QxtT8RTFYv7dDe1SHtkAS","t":["Joy Saves the Seed Merchant"],"h":["An unnamed chassid, called Reb Chaim","Count Kupinski","Reb Berel","Tzemach Tzedek"]},"b":{"id":"12wA6fDuXcI-u2QQjkxX5rWKgGZYp1l6m","t":["Joy Saves the Seed Merchant"],"h":["An unnamed chassid, called Reb Chaim","Count Kupinski","Reb Berel","Tzemach Tzedek"]}},{"n":124,"a":{"id":"1Nq4vNNQZ0bRHt26wcz1k06OBfHkrPjAa","t":["Joy Saves the Seed Merchant","Eliyahu Builds the Palace"],"h":["An unnamed chassid, called Reb Chaim","Count Kupinski","Eliyahu HaNavi","Reb Berel","Tzemach Tzedek","a king","an unnamed poor father"]},"b":{"id":"1gpcQzEn-PZ4CvqH0hbEq0zP0LTwR9Wv8","t":["Eliyahu Builds the Palace","Reb Moshe Leib Refuses Gan Eden"],"h":["Eliyahu HaNavi","Rabbi Moshe Leib of Sassov","a king","an unnamed poor father"]}},{"n":125,"a":{"id":"1k7gsysl2Em4WgmsqXlsp3UYhHO8lOk9G","t":["Reb Shmuel Hangs Upside Down","The Milk Errand Becomes a Journey","The Witches of Polotsk"],"h":["Reb Shmuel Munkes","The Alter Rebbe","two witches"]},"b":{"id":"1L4mn-V5pyatzF0dD7REZdkCRWxerRuSE","t":["The Witches of Polotsk","Success or Deliverance"],"h":["Reb Shmuel Munkes","The Alter Rebbe","storyteller and his students","two witches"]}},{"n":126,"a":{"id":"13NezEZZUmyAT41L2vPldI77LIp-wxRd7","t":["The Rambam Explains the Appearances"],"h":["Rambam","a visiting scholar called Reb Meir"]},"b":{"id":"10LeFxRd2ORglPzRv9zzOkHnuXFwKYf9L","t":["The Rambam Explains the Appearances","Seven Yizkors and a Birth"],"h":["Rambam","Reb Shmuel Munkes","The Alter Rebbe","a visiting scholar called Reb Meir","an unnamed woman"]}},{"n":127,"a":{"id":"1Ss-WgHfpY58gj3wOqwbC9AD6ic5uzF71","t":["The Givonim's Clever Treaty","Yehoshua Stops the Sun","A Suitcase Announces Mashiach"],"h":["An unnamed traveling chassid","Givonim","Yehoshua bin Nun"]},"b":{"id":"1juPj44lCO--KfuWREPM8W0Q2bzNWzJ9J","t":["A Suitcase Announces Mashiach","Reb Shmuel's Burning House","Using the Present Moment"],"h":["An unnamed traveling chassid","Reb Shmuel Munkes","storyteller and his students"]}},{"n":128,"a":{"id":"1hVWy6tehWgSBk5t2CXklXrMxoo4J17xN","t":["Eighteen Rubles and Extraordinary Milk"],"h":["Reb Zev Wolf Kitzes","The Baal Shem Tov","a poor man"]},"b":{"id":"1m2-BPGQ8i2FqSXe5v0BAxmWLjr_XDNSz","t":["Eighteen Rubles and Extraordinary Milk"],"h":["Reb Zev Wolf Kitzes","The Baal Shem Tov","a poor man"]}},{"n":129,"a":{"id":"1gU5LheTGo9gYx87SCljQJapZ7PXwArf5","t":["The Neglected Sofer's Family"],"h":["Reb Moshe the sofer's family","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"1vaPAybaMBNl-xH98fGwU-ZJJpN53AwWM","t":["The Butcher's Greatest Wedding Gift"],"h":["An unnamed Jewish butcher and royal customs officer"]}},{"n":130,"a":{"id":"1hAO_SFZ7AuIUx_AbBHWlAvCWeeq-3gZv","t":["The Woodcutter's Hidden Treasure"],"h":["Abdullah","An unnamed woodcutter and his family","Eliyahu HaNavi"]},"b":{"id":"1pTJOUoqPXss_NAanepfbkYytlsiOdvKi","t":["The Woodcutter's Hidden Treasure"],"h":["Abdullah","An unnamed woodcutter and his family","Eliyahu HaNavi"]}},{"n":131,"a":{"id":"1OMjEf4ASvEVe62bFwaV_6cUsA1ta9hWn","t":["The Woodcutter's Hidden Treasure","Beware the Eastern Door"],"h":["Abdullah","An unnamed woodcutter and his family","Eliyahu HaNavi","Reb Zalman","The Alter Rebbe","a robber innkeeper"]},"b":{"id":"1s9-UblBEaorpqAftHdDBDsPscncSQo0_","t":["Beware the Eastern Door"],"h":["Reb Zalman","The Alter Rebbe","a robber innkeeper"]}},{"n":132,"a":{"id":"16SW5tfDJPMTsT4PMD6theYbqQ6PaMt4q","t":["The Milk Seller's Escaped Cows"],"h":["Reb Chaim Meir","Yosef, a milk seller"]},"b":{"id":"1kdW7Hd0IjjqGwnJLGDv3dBIHLybxVvUo","t":["The Milk Seller's Escaped Cows","Reb Shmelke's Mirror"],"h":["Rabbi Shmelke of Nikolsburg","Reb Chaim Meir","Yosef, a milk seller"]}},{"n":133,"a":{"id":"1-vAa_EMBCC0RPwJ1T1HRfyUJCjyiQsfk","t":["Reb Leib's Son and the Czar"],"h":["Czar Nikolai","Reb Leib Batlan","his son, called Reb David"]},"b":{"id":"1Z30d6HIdl74IDHFWaIrmGoFHOpypmlgp","t":["Reb Leib's Son and the Czar"],"h":["Czar Nikolai","Reb Leib Batlan","his son, called Reb David"]}},{"n":134,"a":{"id":"1uHbAO-sHNliApkiSs-JJAmwiY2L1gKvm","t":["Reb Leib's Son and the Czar","Rabbi Yehoshua Travels With Eliyahu"],"h":["Czar Nikolai","Eliyahu HaNavi","Rabbi Yehoshua ben Levi","Reb Leib Batlan","his son, called Reb David"]},"b":{"id":"182PKN1fKD5Oq5WEFp43x7xpKEvXW_zAX","t":["Rabbi Yehoshua Travels With Eliyahu","The Maggid's Heavenly Perspective"],"h":["Eliyahu HaNavi","Maggid of Mezritch","Rabbi Yehoshua ben Levi"]}},{"n":135,"a":{"id":"1qWpm1lk3o7sBW3lBk77N8nFboDfl2eHe","t":["Avraham Mordechai Returns the Fortune"],"h":["Avraham Mordechai","Chozeh of Lublin","an innkeeper's teacher"]},"b":{"id":"16dFVRUrh8nWy-kIK-gREvoFjwE97rUZK","t":["Avraham Mordechai Returns the Fortune","The Exact Train Fare","Twenty-Two Thousand Dollars for Yeshiva"],"h":["Avraham Mordechai","Chozeh of Lublin","Lubavitcher Rebbe","Rabbi Chodakov","an innkeeper's teacher","an unnamed","an unnamed emissary"]}},{"n":136,"a":{"id":"1itR0sub56LVGvTmELyrBN3r4NexNHLiH","t":["The Clay Digger's Lost Diamond","Hidden Talent in Diamond Cutting"],"h":["An unnamed former yeshiva student","Shimon, a clay digger","a ship's captain"]},"b":{"id":"1D2yD6ySPBMH2YfwpbFmuQDIVJGTWjRYY","t":["The Clay Digger's Lost Diamond","One Word at a Time"],"h":["Lubavitcher Rebbe","Shimon, a clay digger","a ship's captain","an unnamed secretary"]}},{"n":137,"a":{"id":"17_6okyd-MZ0zxTMjkTUD30ceNcTHNQ6t","t":["The Clay Digger's Lost Diamond","The Rebbe Arranges Orphans' Weddings"],"h":["Frierdiker Rebbe","Shimon, a clay digger","The Rebbe Rashab","a ship's captain","bereaved daughters"]},"b":{"id":"1LT4ADLD7Xpw4DvHjCrrFaWMlxkvb4PBb","t":["The Rebbe Arranges Orphans' Weddings","Reb Shmuel Takes the Kugel","Respect for an Overlooked Visitor"],"h":["Frierdiker Rebbe","Lubavitcher Rebbe","Reb Shmuel Munkes","Rebbetzin Shterna","The Alter Rebbe","The Rebbe Rashab","bereaved daughters"]}},{"n":138,"a":{"id":"1VMVjkymdATXdbb9FyaXGinQEH8aAyp9R","t":["Chanukah's Pure Oil"],"h":["Antiochus","Maccabim","Matisyahu","Yehuda HaMaccabi"]},"b":{"id":"1YkL5yEZPdzuGs-BhjijJ0E3A_3XxujfV","t":["Chanukah's Pure Oil","Nail Soup and Torah Learning"],"h":["Antiochus","Maccabim","Matisyahu","Torah teachers and students","Unnamed characters in a parable","Yehuda HaMaccabi"]}},{"n":139,"a":{"id":"1Ktj7DWGVmhSMkcQesrZQ3KPcMC-KmheS","t":["The Honest Grocer's Jealous Rival"],"h":["An unnamed grocer, called Reb Yaakov","Mykonos","Salim"]},"b":{"id":"1e5ofdncTsE2KoOzyuTkDji_SzJioxRHS","t":["The Honest Grocer's Jealous Rival"],"h":["An unnamed grocer, called Reb Yaakov","Mykonos","Salim"]}},{"n":140,"a":{"id":"16wRatyph95xHHbOLCso983-QOXxhdhFa","t":["The Honest Grocer's Jealous Rival","The Travel Blessing and Surgery","The Barber Wants a Yarmulke"],"h":["An unnamed grocer, called Reb Yaakov","Lubavitcher Rebbe","Mykonos","Rabbi Burston and his family","Salim","his barber"]},"b":{"id":"1xyjeAoOSh0cipqdqmGAimHlya_vUeI6z","t":["The Travel Blessing and Surgery","Rabbi Akiva Eiger's Shul Visit","Creation From Four Ingredients"],"h":["Lubavitcher Rebbe","Rabbi Akiva Eiger","Rabbi Burston and his family","members of a shul","storyteller and his students"]}},{"n":141,"a":{"id":"1oI7QxfymkoN91OfKTxScGfiH6bVLSY3W","t":["The King's Golden Curtains"],"h":["Haradek","Reb Chanoch Altschul","Rudolf","The Maharal of Prague"]},"b":{"id":"1Ljh7ZBjphOb5l6MTcmkMdwglua05g1kn","t":["The King's Golden Curtains"],"h":["Haradek","Reb Chanoch Altschul","Rudolf","The Maharal of Prague"]}},{"n":142,"a":{"id":"1_NNioXSILSWUXOHPqJe6DuOo90U28Ede","t":["The King's Golden Curtains","Kayin and Hevel's Offerings","Kayin's Measure-for-Measure Punishment"],"h":["Adam HaRishon","Haradek","Hevel","Kayin","Reb Chanoch Altschul","Rudolf","The Maharal of Prague"]},"b":{"id":"1j2aOq3SBSJsPFbqsW1QUrDe3rPzNA-pr","t":["Kayin's Measure-for-Measure Punishment","The Luz Bone and Melaveh Malkah"],"h":["Adam HaRishon","Hevel","Kayin","storyteller and his students"]}},{"n":143,"a":{"id":"1KXx72uHbmn-UfEYjpe9rNatOY_bbWwwN","t":["The Missing Servant Returns"],"h":["Avraham Chaim","Dr Marici's daughter","Thaddeus","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"1Lb7yYrS-ZyL0I067zv5tiMnVeAYTb10m","t":["The Missing Servant Returns"],"h":["Avraham Chaim","Dr Marici's daughter","Thaddeus","The Maharal of Prague","Yossele the Golem"]}},{"n":144,"a":{"id":"1W41r2BfpknHz2IXOsV9e4xy4tRZ7GBvw","t":["The Missing Servant Returns"],"h":["Avraham Chaim","Dr Marici's daughter","Thaddeus","The Maharal of Prague","Yossele the Golem"]},"b":{"id":"1NPPfDqZWeH3AGwPX1PsBYS0m5j4_lQsu","t":["The Missing Servant Returns","The Arizal's Dream Beyond Words","Scattered Coins Help a Girl Walk"],"h":["Arizal","Avraham Chaim","Dr Marici's daughter","Thaddeus","The Baal Shem Tov","The Maharal of Prague","Yossele the Golem","an unna","his students"]}},{"n":145,"a":{"id":"1krZq9uPtZJMvX-t4AuMYSXelwzuIP6GR","t":["The Duke Discovers His Jewishness"],"h":["Roiza","The Maharal of Prague","Yaakov","Yitzchok ben Aharon HaLevi"]},"b":{"id":"1YVGT19FCDem_cQLcp7gUeKi6JxMquT3s","t":["The Duke Discovers His Jewishness"],"h":["Roiza","The Maharal of Prague","Yaakov","Yitzchok ben Aharon HaLevi"]}},{"n":146,"a":{"id":"1AF2_zSJxU3Hqx-uTzG0k2Sr-7g9zPai7","t":["The Duke Discovers His Jewishness","The King's Room-Filling Contest"],"h":["A king and his three sons","Roiza","The Maharal of Prague","Yaakov","Yitzchok ben Aharon HaLevi"]},"b":{"id":"1lb8Lymr5M_ZnOeP48EEsVGbIcQTGFZYn","t":["The King's Room-Filling Contest","Six Wagons for the Mishkan"],"h":["A king and his three sons","Leviim","Moshe Rabbeinu"]}},{"n":147,"a":{"id":"1JM-TOf5jmAW2Fkg2O9lHDYg_9HJcHMeW","t":["The Sick Prince and Crown Jewel","Opposition Leads to the Arrest"],"h":["A king and prince in a parable","The Alter Rebbe","his chassidim","hostile informers"]},"b":{"id":"1YE2Rtr2Ozt0y3CeecNXsD_XlPsabJNUx","t":["Opposition Leads to the Arrest","Refusing to Travel Before Shabbos"],"h":["The Alter Rebbe","a Russian general","his chassidim","hostile informers"]}},{"n":148,"a":{"id":"1_pYEJqiKVQ6Hoo8regLr0u0qFVe82v6E","t":["Kosher Food in Prison","Knowing Time Without Windows","Recognizing the Disguised Czar","A Message Inside a Watermelon"],"h":["Reb Yisrael Kozik","The Alter Rebbe","a Jewish prison officer","a helpful o","czar","prison interrogators"]},"b":{"id":"1ZJ_ol7Kya5UDohgwblE2S0U_r7-b7cju","t":["Recognizing the Disguised Czar","A Message Inside a Watermelon","Kiddush Levanah on the River"],"h":["Reb Yisrael Kozik","The Alter Rebbe","a helpful officer","a prison boat officer","czar"]}},{"n":149,"a":{"id":"1k9b85RhdkdBc-QZRqGkqyPOyXIN4pm4R","t":["King Rudolf's Seven-Year Prison Dream"],"h":["King Rudolf II","The Maharal of Prague","hostile royal officers"]},"b":{"id":"1hlJMhz-k-ox227EsL8X08kJEiNVkDM9B","t":["King Rudolf's Seven-Year Prison Dream"],"h":["King Rudolf II","The Maharal of Prague","hostile royal officers"]}},{"n":150,"a":{"id":"1DlbkYgqQ3uyi30l-HQHxGOTlDYWnjXhl","t":["King Rudolf's Seven-Year Prison Dream","Three Rings and Shared Responsibility"],"h":["An unnamed father and his three sons","King Rudolf II","The Maharal of Prague","hostile royal officers"]},"b":{"id":"1JoAHnaLxgZxSi7m_Vct2LLtJwu7TgLZS","t":["Three Rings and Shared Responsibility","Reb Zusha Feeds His Coat"],"h":["An unnamed father and his three sons","Reb Zusha of Anipoli"]}}],"heroes":[{"name":"The Baal Shem Tov","tapes":[3,10,11,14,15,16,24,26,28,32,35,37,39,49,50,52,54,55,60,61,62,63,64,65,66,74,77,85,87,91,95,96,110,111,113,116,121,128,144]},{"name":"The Alter Rebbe","tapes":[5,6,11,13,14,18,24,25,30,34,53,59,73,81,85,116,119,122,125,126,131,137,147,148]},{"name":"The Maharal of Prague","tapes":[19,20,21,117,118,119,120,129,141,142,143,144,145,146,149,150]},{"name":"storyteller and his students","tapes":[57,60,76,79,81,83,122,125,127,140,142]},{"name":"Avraham Avinu","tapes":[38,39,40,41,42,43,44,62,84,98]},{"name":"Moshe Rabbeinu","tapes":[41,42,43,106,107,108,109,110,111,146]},{"name":"Rabbi Akiva","tapes":[10,11,18,23,28,51,60,64,65,84]},{"name":"The Rebbe Rashab","tapes":[6,21,26,28,35,37,46,80,93,137]},{"name":"Eliyahu HaNavi","tapes":[4,10,25,59,75,124,130,131,134]},{"name":"Rambam","tapes":[2,7,8,9,12,13,30,79,126]},{"name":"Yossele the Golem","tapes":[19,20,21,117,118,129,143,144]},{"name":"Lubavitcher Rebbe","tapes":[35,65,81,135,136,137,140]},{"name":"Pharaoh","tapes":[102,103,105,106,107,108,109]},{"name":"Reb Chaim","tapes":[5,15,23,24,33,52]},{"name":"Yaakov Avinu","tapes":[53,99,100,101,103,104]},{"name":"Eliezer","tapes":[39,40,41,42,98]},{"name":"Frierdiker Rebbe","tapes":[21,26,28,90,137]},{"name":"Lot","tapes":[39,40,41,42,43]},{"name":"Reb Shmuel Munkes","tapes":[84,125,126,127,137]},{"name":"Reb Yankel","tapes":[6,8,18,45,48]},{"name":"Yosef HaTzadik","tapes":[101,102,103,104,109]},{"name":"storyteller","tapes":[57,81,84,86,109]},{"name":"Jewish people","tapes":[108,109,110,111]},{"name":"King","tapes":[6,22,26,32]},{"name":"Rabbi Chanina ben Dosa","tapes":[32,34,62,72]},{"name":"Rabbi Shimon bar Yochai","tapes":[65,67,68,96]},{"name":"Rebbe Maharash","tapes":[9,27,35,82]},{"name":"Achashverosh","tapes":[88,89,90]},{"name":"Aharon HaKohen","tapes":[106,107,108]},{"name":"Arizal","tapes":[8,116,144]},{"name":"Chozeh of Lublin","tapes":[92,113,135]},{"name":"Esav","tapes":[98,99,100]},{"name":"Henry","tapes":[118,119,120]},{"name":"Karl","tapes":[118,119,120]},{"name":"Kozlik","tapes":[118,119,120]},{"name":"Lavan","tapes":[53,99,100]},{"name":"Maggid of Mezritch","tapes":[34,36,134]},{"name":"Malachim","tapes":[9,42,43]},{"name":"Mordechai HaTzadik","tapes":[88,89,90]},{"name":"Og","tapes":[40,41,43]},{"name":"Rabbi Levi Yitzchok of Berditchev","tapes":[113,114,119]},{"name":"Reb Aharon Ginz","tapes":[118,119,120]},{"name":"Reb Baruch","tapes":[33,48,80]},{"name":"Reb Berel","tapes":[80,123,124]},{"name":"Reb Dovid","tapes":[14,26,32]},{"name":"Reb Meir","tapes":[5,72,116]},{"name":"Reb Mendel","tapes":[61,84,85]},{"name":"Sarah","tapes":[41,42,43]},{"name":"Sarai","tapes":[39,40,41]},{"name":"Shem","tapes":[38,98,110]},{"name":"Shlomo HaMelech","tapes":[22,32,79]},{"name":"Shmuli","tapes":[7,14,49]},{"name":"Tzemach Tzedek","tapes":[86,123,124]},{"name":"Unnamed Tzadik","tapes":[5,27,39]},{"name":"Yaakov","tapes":[98,145,146]},{"name":"Yadviga Kozlovsky","tapes":[118,119,120]},{"name":"Yishmael","tapes":[41,42,43]},{"name":"Yitzchok Avinu","tapes":[18,43,44]},{"name":"Yosef's brothers","tapes":[101,103,104]},{"name":"Abdullah","tapes":[130,131]},{"name":"An unnamed chassid, called Reb Chaim","tapes":[123,124]},{"name":"An unnamed grocer, called Reb Yaakov","tapes":[139,140]},{"name":"An unnamed woodcutter and his family","tapes":[130,131]},{"name":"Aviram","tapes":[106,110]},{"name":"Avraham Chaim","tapes":[143,144]},{"name":"Bigsan","tapes":[88,89]},{"name":"Binyamin","tapes":[103,104]},{"name":"Chavakuk HaNavi","tapes":[69,70]},{"name":"Count Kupinski","tapes":[123,124]},{"name":"Czar Nikolai","tapes":[133,134]},{"name":"Daniel","tapes":[69,70]},{"name":"Daryavesh","tapes":[69,70]},{"name":"Dasan","tapes":[106,110]},{"name":"Dovid HaMelech","tapes":[15,22]},{"name":"Dr Marici's daughter","tapes":[143,144]},{"name":"Egyptian firstborn","tapes":[108,109]},{"name":"Elisha HaNavi","tapes":[12,58]},{"name":"Esther","tapes":[88,89]},{"name":"Esther HaMalka","tapes":[88,90]},{"name":"Gavriel","tapes":[41,42]},{"name":"Hagar","tapes":[41,43]},{"name":"Haman","tapes":[89,90]},{"name":"Haradek","tapes":[141,142]},{"name":"Hevel","tapes":[36,142]},{"name":"Jewish mothers and children","tapes":[105,106]},{"name":"Kayin","tapes":[36,142]},{"name":"King Rudolf II","tapes":[149,150]},{"name":"Kozhnitzer Maggid","tapes":[92,94]},{"name":"Malach Gavriel","tapes":[39,40]},{"name":"Michoel","tapes":[41,42]},{"name":"Mitteler Rebbe","tapes":[11,78]},{"name":"Mykonos","tapes":[139,140]},{"name":"Nakdimon ben Gurion","tapes":[23,31]},{"name":"Napoleon","tapes":[57,58]},{"name":"Nevuchadnezzar","tapes":[69,97]},{"name":"Nimrod","tapes":[38,39]},{"name":"Noach","tapes":[38,63]},{"name":"Paroh","tapes":[39,40]},{"name":"Potiphar's wife","tapes":[101,102]},{"name":"Rabbi Akiva Eiger","tapes":[14,140]},{"name":"Rabbi Chanina ben Dosa and his wife","tapes":[55,59]},{"name":"Rabbi Elazar","tapes":[67,87]},{"name":"Rabbi Eliezer","tapes":[11,51]},{"name":"Rabbi Meir of Premishlan","tapes":[81,117]},{"name":"Rabbi Moshe Leib of Sassov","tapes":[111,124]},{"name":"Rabbi Shimon ben Shetach","tapes":[1,35]},{"name":"Rabbi Yehoshua","tapes":[11,67]},{"name":"Rabbi Yehoshua ben Chananiah","tapes":[57,59]},{"name":"Rabbi Yisrael of Ruzhin","tapes":[72,80]},{"name":"Rachel","tapes":[53,99]},{"name":"Razel","tapes":[19,20]},{"name":"Reb Avraham","tapes":[10,121]},{"name":"Reb Avraham HaMalach","tapes":[25,53]},{"name":"Reb Baruch of Mezhibuzh","tapes":[45,112]},{"name":"Reb Chaim Yankel","tapes":[13,48]},{"name":"Reb Chanoch Altschul","tapes":[141,142]},{"name":"Reb Hillel Paritcher","tapes":[25,34]},{"name":"Reb Leib Batlan","tapes":[133,134]},{"name":"Reb Levi Yitzchok of Berditchev","tapes":[34,47]},{"name":"Reb Zalman Aharon","tapes":[35,80]},{"name":"Reb Zusha","tapes":[97,111]},{"name":"Refoel","tapes":[41,42]},{"name":"Reuven and Shimon, parable characters","tapes":[78,87]},{"name":"Roiza","tapes":[145,146]},{"name":"Rudolf","tapes":[141,142]},{"name":"Salim","tapes":[139,140]},{"name":"Sarah Imeinu","tapes":[44,98]},{"name":"Seresh","tapes":[88,89]},{"name":"Shimon, a clay digger","tapes":[136,137]},{"name":"Shpoler Zeide","tapes":[25,48]},{"name":"Tados","tapes":[20,21]},{"name":"Thaddeus","tapes":[143,144]},{"name":"Tzadik Nistar","tapes":[28,29]},{"name":"Unnamed Tzadik Nistar","tapes":[24,25]},{"name":"Unnamed Yid","tapes":[22,50]},{"name":"Unnamed chossid","tapes":[30,35]},{"name":"Unnamed farmer","tapes":[35,47]},{"name":"Unnamed father and son","tapes":[22,34]},{"name":"Yehoshua","tapes":[41,42]},{"name":"Yetzer Hara","tapes":[44,47]},{"name":"Yisro","tapes":[110,111]},{"name":"Yitzchok ben Aharon HaLevi","tapes":[145,146]},{"name":"a prison boat officer","tapes":[116,148]},{"name":"a ship's captain","tapes":[136,137]},{"name":"his chassidim","tapes":[77,147]},{"name":"his son, called Reb David","tapes":[133,134]},{"name":"hostile royal officers","tapes":[149,150]},{"name":"malachim","tapes":[99,111]},{"name":"young Tzemach Tzedek","tapes":[59,85]}]};
+
+    const TAPES = CATALOG.tapes;
+    const HEROES = CATALOG.heroes.filter(h => !/storyteller/i.test(h.name));
+    const tapeByNum = {};
+    TAPES.forEach(t => { tapeByNum[t.n] = t; });
+
+    const $ = id => document.getElementById(id);
+    const grid = $("tape-grid"), heroGrid = $("hero-grid"), heroAll = $("hero-all");
+    const audio = $("audio");
+    const ICON_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    const ICON_PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
+    const ICON_PLAY_BIG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    const ICON_PAUSE_BIG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
+    const ICON_SPIN = '<svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function streamURL(id) { return "https://drive.google.com/uc?export=download&id=" + id; }
+    function altURL(id) { return "https://drive.usercontent.google.com/download?id=" + id + "&export=download"; }
+    function viewURL(id) { return "https://drive.google.com/file/d/" + id + "/view"; }
+
+    /* Flat list of all 300 parts, in shelf order — the play queue. */
+    const PARTS = [];
+    TAPES.forEach(t => {
+      PARTS.push({ tape: t.n, side: "A", part: 1, data: t.a });
+      PARTS.push({ tape: t.n, side: "B", part: 2, data: t.b });
+    });
+    function partLabel(p) { return p.data.t[0] || ("Tape " + p.tape); }
+
+    /* ---------------- State ---------------- */
+    let query = "";
+    let heroFilter = null;      // hero name or null
+    let current = -1;           // index into PARTS, -1 = nothing loaded
+    let playing = false;
+    let loading = false;
+    let triedAlt = false;
+    let speedIdx = 0;
+    const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+
+    /* ---------------- Story of the Day ---------------- */
+    (function storyOfDay() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const doy = Math.floor((now - start) / 86400000);
+      const tape = tapeByNum[(doy % 150) + 1];
+      const heroes = Array.from(new Set(tape.a.h.concat(tape.b.h)));
+      const dateStr = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+      $("sotd").innerHTML =
+        '<div class="sotd-art"><span class="tape-word">Tape</span><span class="tape-no">' + tape.n + '</span><span class="tape-word">Side A · Side B</span></div>' +
+        '<div class="sotd-body">' +
+          '<span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg> Story of the Day · ' + esc(dateStr) + '</span>' +
+          '<h2 id="sotd-h">' + esc(tape.a.t[0]) + '</h2>' +
+          '<p>Tape ' + tape.n + ' of the Rabbi Burston story tapes — a new tape is featured every day.</p>' +
+          (heroes.length ? '<p class="heroes-line">Featuring ' + esc(heroes.slice(0, 3).join(" · ")) + '</p>' : '') +
+          '<div class="sotd-actions">' +
+            '<button class="btn-play" type="button" data-play-tape="' + tape.n + '">' + ICON_PLAY + ' Play Side A</button>' +
+            '<button class="btn-ghost" type="button" data-goto-tape="' + tape.n + '">See the tape</button>' +
+          '</div>' +
+        '</div>';
+    })();
+
+    /* ---------------- Heroes ---------------- */
+    const HERO_COLORS = ["#5d4b9e", "#7a4a8c", "#2e5f8a", "#8a5a2e", "#2e7d74", "#94425e", "#4a6b2f", "#6b4a8a"];
+    function initials(name) {
+      const words = name.replace(/^The /, "").split(/\s+/).filter(Boolean);
+      return (words.slice(0, 2).map(w => w[0]).join("") || "?").toUpperCase();
+    }
+    function renderHeroes() {
+      heroGrid.innerHTML = HEROES.slice(0, 12).map((h, i) =>
+        '<button class="hero-card" type="button" data-hero="' + esc(h.name) + '" aria-pressed="' + (heroFilter === h.name) + '" style="background:' + HERO_COLORS[i % HERO_COLORS.length] + '">' +
+          '<span class="medal" aria-hidden="true">' + esc(initials(h.name)) + '</span>' +
+          '<span class="hname">' + esc(h.name) + '</span>' +
+          '<span class="hcount">' + h.tapes.length + (h.tapes.length === 1 ? ' tape' : ' tapes') + '</span>' +
+        '</button>').join("");
+      heroAll.innerHTML = HEROES.map(h =>
+        '<button class="chip" type="button" data-hero="' + esc(h.name) + '" aria-pressed="' + (heroFilter === h.name) + '">' +
+          esc(h.name) + ' · ' + h.tapes.length + '</button>').join("");
+    }
+    $("heroes-toggle").addEventListener("click", () => {
+      const open = heroAll.classList.toggle("open");
+      $("heroes-toggle").setAttribute("aria-expanded", open);
+      $("heroes-toggle").textContent = open ? "Hide the full list" : "See all heroes";
+    });
+
+    /* ---------------- Tape shelf ---------------- */
+    function tapeMatches(t) {
+      if (heroFilter) {
+        const hero = HEROES.find(h => h.name === heroFilter);
+        if (!hero || hero.tapes.indexOf(t.n) === -1) return false;
+      }
+      if (query) {
+        const hay = (t.a.t.join(" ") + " " + t.b.t.join(" ") + " " + t.a.h.join(" ") + " " + t.b.h.join(" ") + " tape " + t.n).toLowerCase();
+        if (hay.indexOf(query) === -1) return false;
+      }
+      return true;
+    }
+    function partButton(t, sideKey, partNo) {
+      const d = t[sideKey];
+      const idx = (t.n - 1) * 2 + (partNo - 1);
+      const isCur = idx === current;
+      return '<button class="part' + (isCur ? " current" + (playing ? "" : " paused") : "") + '" type="button" data-part="' + idx + '" aria-label="Play tape ' + t.n + ', part ' + partNo + ', side ' + (partNo === 1 ? "A" : "B") + '">' +
+        '<span class="pbtn">' + (isCur ? (loading ? ICON_SPIN : (playing ? ICON_PAUSE : ICON_PLAY)) : ICON_PLAY) + '</span>' +
+        '<span class="pmeta"><span class="pname">Part ' + partNo + ' · Side ' + (partNo === 1 ? "A" : "B") + '</span>' +
+        '<span class="ptitle">' + esc(d.t.join(" · ")) + '</span></span>' +
+        '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</button>';
+    }
+    function renderShelf() {
+      const visible = TAPES.filter(tapeMatches);
+      grid.innerHTML = visible.map(t => {
+        const allTitles = t.a.t.concat(t.b.t.filter(x => t.a.t.indexOf(x) === -1));
+        const heroes = Array.from(new Set(t.a.h.concat(t.b.h)));
+        return '<article class="tape' + (current >= 0 && PARTS[current].tape === t.n ? " playing" : "") + '" id="tape-' + t.n + '">' +
+          '<div class="tape-label"><span class="reel" aria-hidden="true"></span><span class="tno">TAPE ' + t.n + '</span><span class="reel" aria-hidden="true"></span><span class="tstories">' + allTitles.length + (allTitles.length === 1 ? ' story' : ' stories') + ' · 2 parts</span></div>' +
+          '<div class="tape-main"><h3>' + esc(t.a.t[0]) + '</h3>' +
+          (allTitles.length > 1 ? '<p class="also">Also on this tape: <b>' + esc(allTitles.slice(1).join(" · ")) + '</b></p>' : '') +
+          '</div>' +
+          (heroes.length ? '<div class="tape-heroes">' + heroes.slice(0, 4).map(h => '<span class="htag">' + esc(h) + '</span>').join("") + (heroes.length > 4 ? '<span class="htag">+' + (heroes.length - 4) + ' more</span>' : '') + '</div>' : '') +
+          '<div class="parts">' + partButton(t, "a", 1) + partButton(t, "b", 2) + '</div>' +
+        '</article>';
+      }).join("");
+      $("shelf-count").textContent = visible.length === 150 ? "150 tapes · 300 recordings" : visible.length + (visible.length === 1 ? " tape" : " tapes") + " found";
+      $("empty").classList.toggle("show", visible.length === 0);
+      const note = $("filter-note");
+      if (heroFilter) {
+        const hero = HEROES.find(h => h.name === heroFilter);
+        note.innerHTML = 'Showing tapes featuring <b>' + esc(heroFilter) + '</b> — ' + (hero ? hero.tapes.length : 0) + ' tapes. <button type="button" id="note-clear">Show everything</button>';
+        note.classList.add("show");
+        $("note-clear").addEventListener("click", () => setHero(null));
+      } else {
+        note.classList.remove("show");
+        note.innerHTML = "";
+      }
+    }
+
+    /* ---------------- Filtering ---------------- */
+    function setHero(name) {
+      heroFilter = (heroFilter === name) ? null : name;
+      renderHeroes();
+      renderShelf();
+      if (heroFilter) $("shelf-h").scrollIntoView({ block: "start" });
+    }
+    document.addEventListener("click", e => {
+      const hb = e.target.closest("[data-hero]");
+      if (hb) { setHero(hb.getAttribute("data-hero")); return; }
+      const pb = e.target.closest("[data-part]");
+      if (pb) { togglePart(parseInt(pb.getAttribute("data-part"), 10)); return; }
+      const pt = e.target.closest("[data-play-tape]");
+      if (pt) { playPart((parseInt(pt.getAttribute("data-play-tape"), 10) - 1) * 2); return; }
+      const gt = e.target.closest("[data-goto-tape]");
+      if (gt) {
+        const n = gt.getAttribute("data-goto-tape");
+        heroFilter = null; query = ""; $("search").value = ""; $("searchbox").classList.remove("has-text");
+        renderHeroes(); renderShelf();
+        const el = $("tape-" + n);
+        if (el) el.scrollIntoView({ block: "center" });
+      }
+    });
+    let searchTimer = null;
+    $("search").addEventListener("input", e => {
+      $("searchbox").classList.toggle("has-text", !!e.target.value);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { query = e.target.value.trim().toLowerCase(); renderShelf(); }, 160);
+    });
+    function clearSearch() {
+      query = ""; $("search").value = ""; $("searchbox").classList.remove("has-text"); renderShelf();
+    }
+    $("search-clear").addEventListener("click", clearSearch);
+    $("empty-clear").addEventListener("click", () => { heroFilter = null; renderHeroes(); clearSearch(); });
+    $("surprise").addEventListener("click", () => {
+      const idx = Math.floor(Math.random() * PARTS.length);
+      playPart(idx);
+      const el = $("tape-" + PARTS[idx].tape);
+      if (el) el.scrollIntoView({ block: "center" });
+    });
+
+    /* ---------------- Player ---------------- */
+    const player = $("player"), pToggle = $("p-toggle"), pStatus = $("p-status"), pFallback = $("p-fallback");
+    function fmt(sec) {
+      if (!isFinite(sec) || sec == null) return "0:00";
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+    }
+    function refreshPlayerUI() {
+      const p = current >= 0 ? PARTS[current] : null;
+      pToggle.innerHTML = loading ? ICON_SPIN : (playing ? ICON_PAUSE_BIG : ICON_PLAY_BIG);
+      pToggle.setAttribute("aria-label", playing ? "Pause" : "Play");
+      if (p) {
+        $("p-title").textContent = partLabel(p);
+        $("p-sub").textContent = "Tape " + p.tape + " · Part " + p.part + " (Side " + p.side + ") · Rabbi Burston";
+      }
+      $("p-prev").disabled = current <= 0;
+      $("p-next").disabled = current < 0 || current >= PARTS.length - 1;
+    }
+    function loadPart(idx, autoplay) {
+      current = idx;
+      triedAlt = false;
+      loading = true; playing = false;
+      const p = PARTS[idx];
+      audio.src = streamURL(p.data.id);
+      audio.playbackRate = SPEEDS[speedIdx];
+      pFallback.classList.remove("show"); pFallback.innerHTML = "";
+      pStatus.textContent = "Loading tape " + p.tape + ", side " + p.side + "…";
+      player.classList.add("show");
+      document.body.classList.add("has-player");
+      refreshPlayerUI(); renderShelf();
+      if (autoplay) {
+        const pr = audio.play();
+        if (pr && pr.catch) pr.catch(() => { /* state handled by events */ });
+      }
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: partLabel(p),
+            artist: "Rabbi Burston — Story Tapes",
+            album: "Tape " + p.tape + ", Side " + p.side
+          });
+        } catch (err) { /* optional */ }
+      }
+    }
+    function playPart(idx) { loadPart(idx, true); }
+    function togglePart(idx) {
+      if (idx === current) {
+        if (playing) audio.pause(); else { const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      } else playPart(idx);
+    }
+    pToggle.addEventListener("click", () => { if (current >= 0) togglePart(current); });
+    $("p-prev").addEventListener("click", () => { if (current > 0) playPart(current - 1); });
+    $("p-next").addEventListener("click", () => { if (current >= 0 && current < PARTS.length - 1) playPart(current + 1); });
+    $("p-close").addEventListener("click", () => {
+      audio.pause(); audio.removeAttribute("src"); audio.load();
+      current = -1; playing = false; loading = false;
+      player.classList.remove("show"); document.body.classList.remove("has-player");
+      renderShelf();
+    });
+    $("p-speed").addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      audio.playbackRate = SPEEDS[speedIdx];
+      $("p-speed").textContent = SPEEDS[speedIdx] + "×";
+    });
+    $("p-seek").addEventListener("input", e => {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (e.target.value / 1000) * audio.duration;
+      }
+    });
+    audio.addEventListener("playing", () => { loading = false; playing = true; pStatus.textContent = ""; refreshPlayerUI(); renderShelf(); });
+    audio.addEventListener("pause", () => { playing = false; refreshPlayerUI(); renderShelf(); });
+    audio.addEventListener("waiting", () => { if (current >= 0) { loading = true; pStatus.textContent = "Loading…"; refreshPlayerUI(); } });
+    audio.addEventListener("canplay", () => { loading = false; pStatus.textContent = playing ? "" : pStatus.textContent; refreshPlayerUI(); });
+    audio.addEventListener("loadedmetadata", () => { $("p-dur").textContent = fmt(audio.duration); });
+    audio.addEventListener("timeupdate", () => {
+      $("p-cur").textContent = fmt(audio.currentTime);
+      if (isFinite(audio.duration) && audio.duration > 0) $("p-seek").value = Math.round((audio.currentTime / audio.duration) * 1000);
+    });
+    audio.addEventListener("ended", () => {
+      if (current >= 0 && current < PARTS.length - 1) playPart(current + 1);
+      else { playing = false; refreshPlayerUI(); renderShelf(); }
+    });
+    audio.addEventListener("error", () => {
+      if (current < 0) return;
+      const p = PARTS[current];
+      if (!triedAlt) {
+        triedAlt = true;
+        pStatus.textContent = "Trying another way to load this side…";
+        audio.src = altURL(p.data.id);
+        const pr = audio.play();
+        if (pr && pr.catch) pr.catch(() => {});
+        return;
+      }
+      loading = false; playing = false;
+      pStatus.textContent = "This side would not load here.";
+      pFallback.innerHTML = 'Open <a href="' + viewURL(p.data.id) + '" target="_blank" rel="noopener">Tape ' + p.tape + ', Side ' + p.side + ' in Google Drive</a> to listen there.';
+      pFallback.classList.add("show");
+      refreshPlayerUI(); renderShelf();
+    });
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler("previoustrack", () => { if (current > 0) playPart(current - 1); });
+        navigator.mediaSession.setActionHandler("nexttrack", () => { if (current >= 0 && current < PARTS.length - 1) playPart(current + 1); });
+      } catch (err) { /* optional */ }
+    }
+
+    renderHeroes();
+    renderShelf();
+    refreshPlayerUI();
+    </script>
+  </body>
+</html>
