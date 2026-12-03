@@ -330,9 +330,8 @@
       </section>
 
       <footer>
-        <p>All 300 recordings stream from the shared tape collection on
-          <a href="https://drive.google.com/drive/folders/1iV6avM_j8w6UvUkKDuNqOamZDRERfnaD?usp=share_link" target="_blank" rel="noopener">Google Drive</a>.
-          If a side ever refuses to play here, use the Drive link in the player to open it there.</p>
+        <p>All 300 recordings are the enhanced audio editions.
+          If a side ever refuses to play here, use the link in the player to open the file directly.</p>
       </footer>
     </div>
 
@@ -386,9 +385,9 @@
     function esc(s) {
       return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-    function streamURL(id) { return "https://drive.google.com/uc?export=download&id=" + id; }
-    function altURL(id) { return "https://drive.usercontent.google.com/download?id=" + id + "&export=download"; }
-    function viewURL(id) { return "https://drive.google.com/file/d/" + id + "/view"; }
+    function streamURL(tape, side) { return "https://f002.backblazeb2.com/file/jewish-stories/" + String(tape).padStart(3, "0") + side + ".mp3"; }
+    function altURL(tape, side) { return streamURL(tape, side); }
+    function viewURL(tape, side) { return streamURL(tape, side); }
 
     /* Flat list of all 300 parts, in shelf order — the play queue. */
     const PARTS = [];
@@ -569,7 +568,7 @@
       triedAlt = false;
       loading = true; playing = false;
       const p = PARTS[idx];
-      audio.src = streamURL(p.data.id);
+      audio.src = streamURL(p.tape, p.side);
       audio.playbackRate = SPEEDS[speedIdx];
       pFallback.classList.remove("show"); pFallback.innerHTML = "";
       pStatus.textContent = "Loading tape " + p.tape + ", side " + p.side + "…";
@@ -634,14 +633,14 @@
       if (!triedAlt) {
         triedAlt = true;
         pStatus.textContent = "Trying another way to load this side…";
-        audio.src = altURL(p.data.id);
+        audio.src = altURL(p.tape, p.side);
         const pr = audio.play();
         if (pr && pr.catch) pr.catch(() => {});
         return;
       }
       loading = false; playing = false;
       pStatus.textContent = "This side would not load here.";
-      pFallback.innerHTML = 'Open <a href="' + viewURL(p.data.id) + '" target="_blank" rel="noopener">Tape ' + p.tape + ', Side ' + p.side + ' in Google Drive</a> to listen there.';
+      pFallback.innerHTML = 'Open <a href="' + viewURL(p.tape, p.side) + '" target="_blank" rel="noopener">Tape ' + p.tape + ', Side ' + p.side + '</a> to listen there.';
       pFallback.classList.add("show");
       refreshPlayerUI(); renderShelf();
     });
