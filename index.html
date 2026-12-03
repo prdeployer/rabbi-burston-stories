@@ -311,7 +311,7 @@
         <div class="searchbar">
           <label class="searchbox" id="searchbox">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" stroke-width="2.6"/><path d="M16 16 L21.5 21.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            <input id="search" type="search" placeholder="Search a story or a hero…" aria-label="Search stories and heroes" autocomplete="off" />
+            <input id="search" type="search" placeholder="Search a story or a protagonist…" aria-label="Search stories and protagonists" autocomplete="off" />
             <button class="clear" id="search-clear" type="button">Clear</button>
           </label>
           <button class="surprise" id="surprise" type="button">
@@ -327,8 +327,8 @@
 
       <section aria-labelledby="heroes-h">
         <div class="sec-head">
-          <h2 id="heroes-h">Meet a Hero</h2>
-          <button class="linklike" id="heroes-toggle" type="button" aria-expanded="false">See all heroes</button>
+          <h2 id="heroes-h">Meet the Protagonists</h2>
+          <button class="linklike" id="heroes-toggle" type="button" aria-expanded="false">See all protagonists</button>
         </div>
         <div class="hero-grid" id="hero-grid"></div>
         <div class="hero-all" id="hero-all"></div>
@@ -343,15 +343,11 @@
         <div class="tape-grid" id="tape-grid"></div>
         <div class="empty" id="empty">
           <span class="big">No tapes match that search</span>
-          Try a different story name — or a hero like “Baal Shem Tov”, “Rambam” or “Moshe”.
+          Try a different story name — or a protagonist like “Baal Shem Tov”, “Rambam” or “Moshe”.
           <div style="margin-top:14px"><button class="linklike" id="empty-clear" type="button">Show all 150 tapes</button></div>
         </div>
       </section>
 
-      <footer>
-        <p>All 300 recordings are the enhanced audio editions.
-          If a side ever refuses to play here, use the link in the player to open the file directly.</p>
-      </footer>
     </div>
 
     <div class="player" id="player" aria-label="Audio player">
@@ -468,7 +464,7 @@
     $("heroes-toggle").addEventListener("click", () => {
       const open = heroAll.classList.toggle("open");
       $("heroes-toggle").setAttribute("aria-expanded", open);
-      $("heroes-toggle").textContent = open ? "Hide the full list" : "See all heroes";
+      $("heroes-toggle").textContent = open ? "Hide the full list" : "See all protagonists";
     });
 
     /* ---------------- Tape shelf ---------------- */
